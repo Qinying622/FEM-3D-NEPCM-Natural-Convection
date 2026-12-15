@@ -155,4 +155,87 @@
     \label{fig:step1A_setup}
 \end{figure}
 
+
+\section{Findings}
+
+\subsection{Mesh convergence}
+At $Ra=10^5$ and $Pr=0.71$, compare at least three meshes by
+refining the bulk and cylinder mesh sizes together. Record the mean
+Nusselt number on each cylinder and the relative change between
+successive meshes. Select a mesh when both changes are below $1\%$
+and the refinement trend is consistent. Report the cell count and
+mesh size settings. Leave the first relative change blank.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mesh convergence at $Ra = 10^{5}$ and $Pr = 0.71$.
+    Percentage changes are calculated relative to the next finer mesh.}
+    \label{tab:mesh_convergence}
+    \begin{tabular}{lrrrrrrr}
+        \toprule
+        Mesh &
+        $h_{\mbox{bulk}} / L$ &
+        $h_{\mbox{cylinder}}/L$ &
+        Elements &
+        $\overline{Nu}_1$ &
+        $\delta_{1}$ (\%) &
+        $\overline{Nu}_2$ &
+        $\delta_{2}$ (\%) \\
+        \midrule
+        Mesh 1 & $1/32$ & $1/128$ & 8290 & 3.005838 & --- & 3.005923 & --- \\
+        Mesh 2 & $1/64$ & $1/256$ & 32076 & 3.014054 & 0.273 & 3.014043 & 0.269 \\
+        Mesh 3 & $1/96$ & $1/384$ & 72026 & 3.016547 & 0.083 & 3.016547 & 0.083 \\
+        Mesh 4 & $1/128$ & $1/512$ & 126346 & 3.017695 & 0.038 & 3.017711 & 0.039 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection{Heat balance}
+For each Rayleigh number, compare the total heat entering the fluid
+from both cylinders, $Q_1+Q_2$, with the heat leaving through the
+cold wall, $Q_c$. Use positive heat rate magnitudes and calculate
+\[
+    \varepsilon_Q = \frac{|Q_1+Q_2-Q_c|}{Q_1+Q_2}\times100\%.
+\]
+Target an imbalance below $0.1\%$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Steady-state heat balance for Step1A at $Pr=0.71$.
+    Heat rates are reported as positive magnitudes.}
+    \label{tab:step1A_heat_balance}
+    \begin{tabular}{lrrrrr}
+        \toprule
+        $Ra$ & $Q_1$ & $Q_2$ & $Q_1+Q_2$ & $Q_c$
+        & $\varepsilon_Q$ (\%) \\
+        \midrule
+        $10^3$ & 1.101168 & 1.101179 & 2.202347 & 2.205654 & 0.150136 \\
+        $10^4$ & 1.103743 & 1.103754 & 2.207497 & 2.210814 & 0.150270 \\
+        $10^5$ & 1.895299 & 1.895299 & 3.790598 & 3.796485 & 0.155292 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Streamlines and isotherms}
+Plot streamlines and isotherms for $Ra=10^3,10^4,10^5,10^6$.
+Describe the circulation and thermal plumes and how they change
+with $Ra$.
+
+\subsection{Heat transfer from the cylinders}
+Plot the mean Nusselt number of each cylinder against $Ra$.
+State the reference length used in defining the Nusselt number.
+Compare the two cylinders and examine the angular variation of
+local Nusselt number on each surface.
+
+\subsection{Symmetry check}
+For a symmetric steady solution, compare the cylinder mean Nusselt
+numbers and reflected flow and temperature fields. Investigate any
+persistent asymmetry through mesh refinement and solver checks.
+
+\subsection{Validation summary}
+After completing the studies, summarise the selected mesh,
+heat imbalance and main physical trends. Record any remaining
+limitations before proceeding to elliptical cylinders.
+
 \end{document}
