@@ -1,0 +1,242 @@
+\documentclass[preprint,3p,number]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+% \usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[noabbrev,capitalize]{cleveref}
+\usepackage{lipsum}
+
+% Tikz libraries
+\usetikzlibrary{arrows.meta,patterns,calc}
+
+\bibliographystyle{elsarticle-num}
+
+\begin{document}
+
+\title{Natural convection of a water--NEPCM mixture without latent heat}
+\maketitle
+
+\section{Objective}
+
+\begin{itemize}
+    \item Implement the effective mixture properties for a dilute NEPCM-water
+    suspension and isolate their sensible-property effects with the latent
+    heat contribution disabled.
+\end{itemize}
+
+\section{Goal}
+
+\begin{itemize}
+    \item Verify that the $\phi=0$ control reproduces Step2A and demonstrate
+    mesh convergence and heat balance for the $\phi=0.05$ mixture.
+    Target a control-case Nusselt difference below $1\%$, mesh changes
+    below $1\%$, and heat imbalance below $0.1\%$.
+\end{itemize}
+
+\section{Problem configuration}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+            >=Latex,
+            font=\small,
+            wall/.style={line width=2pt},
+            dimension/.style={<->,thin},
+            extension/.style={thin,gray}
+        ]
+
+        % Geometry: square cavity
+        \def\L{6}
+
+        % Fluid domain
+        \fill[blue!3] (0,0) rectangle (\L,\L);
+
+        % Insulation hatching outside the horizontal walls
+        \fill[pattern=north east lines,pattern color=gray!65]
+            (0,-0.22) rectangle (\L,0);
+        \fill[pattern=north east lines,pattern color=gray!65]
+            (0,\L) rectangle (\L,{\L+0.22});
+
+        % Boundary walls
+        \draw[wall] (0,0) -- (\L,0);
+        \draw[wall] (0,\L) -- (\L,\L);
+        \draw[wall,red!75!black] (0,0) -- (0,\L);
+        \draw[wall,blue!75!black] (\L,0) -- (\L,\L);
+
+        % Thermal boundary conditions
+        \node[align=center,text=red!75!black]
+            at (-1.15,3)
+            {Hot wall\\[3pt]$T=T_h$\\$\theta=1$};
+
+        \node[align=center,text=blue!75!black]
+            at (7.15,3)
+            {Cold wall\\[3pt]$T=T_c$\\$\theta=0$};
+
+        \node[above,align=center] at (3,6.35)
+            {Adiabatic wall\\[3pt]
+            $\displaystyle \frac{\partial T}{\partial n}=0$};
+
+        \node[below,align=center] at (3,-0.35)
+            {Adiabatic wall\\[3pt]
+            $\displaystyle \frac{\partial T}{\partial n}=0$};
+
+        % Fluid and velocity boundary conditions
+        \node[align=center] at (3,3.55)
+            {\textbf{Water--NEPCM mixture}\\[5pt]
+            $\mathrm{Pr}=6.2$\\[5pt]
+            $\phi=0.05$\\[5pt]
+            $T_h>T_c$};
+
+        \node[align=center] at (3,2.25)
+            {No-slip on all walls\\[4pt]
+            $\mathbf{u}=\mathbf{0}$};
+
+        % Gravity
+        \draw[->,very thick] (8.3,4.8) -- (8.3,3.6)
+            node[midway,right] {$\mathbf{g}=-g\mathbf{e}_y$};
+
+        % Coordinate axes inside the cavity
+        \coordinate (O) at (0,0);
+        \draw[->,thick] (O) -- (1.15,0)
+            node[above] {$x$};
+        \draw[->,thick] (O) -- (0,1.15)
+            node[right] {$y$};
+        \node[below left] at (O) {$O$};
+
+        % Horizontal dimension
+        \draw[extension] (0,-0.25) -- (0,-2);
+        \draw[extension] (\L,-0.25) -- (\L,-2);
+        \draw[dimension] (0,-2) -- (\L,-2)
+            node[midway,fill=white,inner sep=3pt] {$L$};
+
+        % Vertical dimension
+        \draw[extension] (-0.15,0) -- (-2.65,0);
+        \draw[extension] (-0.15,\L) -- (-2.65,\L);
+        \draw[dimension] (-2.45,0) -- (-2.45,\L)
+            node[midway,fill=white,inner sep=3pt] {$L$};
+
+    \end{tikzpicture}
+    \caption{Water--NEPCM mixture in the square cavity. Geometry and boundary
+    conditions match Steps 0 and 2A. The particle fraction is
+    $\phi=0.05$, with latent heat disabled.
+    All walls are stationary and impermeable.}
+    \label{fig:step2B_setup}
+\end{figure}
+
+\section{Model and parameter choices}
+
+Represent the suspension as a homogeneous, dilute, single-phase mixture in
+local thermal equilibrium. Use water properties as the reference properties,
+so $Pr=6.2$ and $Ra$ retain the definitions used in Step2A. Evaluate the
+mixture properties using the relations of Ghalambaz et al.~\cite{ghalambaz2019}:
+\begin{equation}
+    \begin{aligned}
+    \rho_b
+        &= (1-\phi)\rho_f+\phi\rho_p,\\
+    (\rho C_p)_b
+        &= (1-\phi)\rho_f C_{p,f}
+        +\phi\rho_p C_{p,p}^{\mathrm{sens}},\\
+    \beta_b
+        &= (1-\phi)\beta_f+\phi\beta_p,\\
+    \frac{k_b}{k_f}
+        &= 1+N_c\phi,\\
+    \frac{\mu_b}{\mu_f}
+        &= 1+N_v\phi.
+    \end{aligned}
+\end{equation}
+Here $C_{p,p}^{\mathrm{sens}}$ is the sensible heat capacity of the core-shell
+particle. Set the latent-heat contribution to zero; fusion temperature,
+Stefan number, and melting interval are inactive in this step.
+
+Use the default mixture parameters from Ghalambaz et al.: $N_c=N_v=3$,
+$\rho_p/\rho_f=0.9$, and $\lambda=0.4$, where $\lambda$ is the sensible
+heat-capacity ratio of the particles to the base fluid. Also use
+$\phi\beta_p/\beta_f=0$. The principal mixture case uses $\phi=0.05$. Run
+$\phi=0$ as a control; it should recover Step2A.
+
+\section{Studies and findings}
+
+\subsection{Control against Step2A}
+At $\phi=0$, compare the hot-wall average Nusselt number at $Ra=10^5$ and
+$10^6$ with the Step2A results. Define Nusselt number using the cavity length
+$L$ and base-fluid conductivity $k_f$:
+\begin{equation}
+\begin{aligned}
+\overline{Nu}_h
+    &=-\frac{k_b}{k_f}
+      \int_0^1
+      \left.\frac{\partial\theta}{\partial X}\right|_{X=0}\,dY .
+\end{aligned}
+\end{equation}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Regression check: the $\phi=0$ Step2B control against Step2A.}
+    \label{tab:step2B_control}
+    \begin{tabular}{lrrr}
+        \toprule
+        $Ra$ & Step2B control & Step2A & Difference (\%) \\
+        \midrule
+        $10^5$ & 4.7206 & 4.7206 & 0.0 \\
+        $10^6$ & 9.2162 & 9.2162 & 0.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Mesh convergence}
+For $\phi=0.05$ at $Ra=10^6$, refine the mesh until the average Nusselt
+number changes by less than $1\%$ between successive meshes.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mesh convergence for the sensible-only NEPCM-water mixture at
+    $Ra=10^6$.}
+    \label{tab:step2B_mesh}
+    \begin{tabular}{lrrr}
+        \toprule
+        Mesh & Elements & $\overline{Nu}_h$ & Change (\%) \\
+        \midrule
+        $32 \times 32$ & 1024 & 7.8140 & --- \\
+        $64 \times 64$ & 4096 & 8.2055 & 4.77 \\
+        $128 \times 128$ & 16384 & 8.3043 & 1.19 \\
+        $256 \times 256$ & 65536 & 8.3224 & 0.22 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Effect of particle loading}
+Compare $\phi=0$ and $\phi=0.05$ at $Ra=10^5$ and $10^6$. Report the
+average Nusselt number and its percentage change relative to the pure-water
+control. Interpret the change using the sensible mixture properties; latent
+heat is disabled.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Effect of NEPCM particle loading without latent heat.}
+    \label{tab:step2B_loading}
+    \begin{tabular}{lrrr}
+        \toprule
+        $Ra$ & $\overline{Nu}_h$ ($\phi=0$) &
+        $\overline{Nu}_h$ ($\phi=0.05$) & Change (\%) \\
+        \midrule
+        $10^5$ & 4.7206 & 4.2279 & 10.44 \\
+        $10^6$ & 9.2162 & 8.3224 & 9.698 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Heat balance and flow fields}
+For $\phi=0.05$, compare heat entering through the hot wall with heat leaving
+through the cold wall. Record the global imbalance and check it against the
+$0.1\%$ target. Plot streamlines and isotherms and discuss changes relative
+to Step2A.
+
+\bibliography{refs}
+
+\end{document}
