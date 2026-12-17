@@ -1,0 +1,185 @@
+\documentclass[preprint,3p,number]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+% \usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[noabbrev,capitalize]{cleveref}
+\usepackage{lipsum}
+
+% Tikz libraries
+\usetikzlibrary{arrows.meta,patterns,calc}
+
+\bibliographystyle{elsarticle-num}
+
+\begin{document}
+
+\title{Pure-water benchmark for natural convection at $Pr=6.2$}
+\maketitle
+
+\section{Objective}
+
+\begin{itemize}
+    \item Verify the solver for a liquid-fluid Prandtl number by reproducing
+    the pure-water limit reported by Ghalambaz et al.~\cite{ghalambaz2019}.
+    This establishes the water baseline before adding NEPCM properties
+    and phase change.
+\end{itemize}
+
+\section{Goal}
+
+\begin{itemize}
+    \item Demonstrate mesh-independent mean Nusselt numbers and agreement
+    with the Ghalambaz pure-water references at $Ra=10^5$ and $10^6$.
+    Target a relative Nusselt-number error below $1\%$ and a global
+    heat imbalance below $0.1\%$.
+\end{itemize}
+
+\section{Problem configuration}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+            >=Latex,
+            font=\small,
+            wall/.style={line width=2pt},
+            dimension/.style={<->,thin},
+            extension/.style={thin,gray}
+        ]
+
+        % Geometry: square cavity
+        \def\L{6}
+
+        % Fluid domain
+        \fill[blue!3] (0,0) rectangle (\L,\L);
+
+        % Insulation hatching outside the horizontal walls
+        \fill[pattern=north east lines,pattern color=gray!65]
+            (0,-0.22) rectangle (\L,0);
+        \fill[pattern=north east lines,pattern color=gray!65]
+            (0,\L) rectangle (\L,{\L+0.22});
+
+        % Boundary walls
+        \draw[wall] (0,0) -- (\L,0);
+        \draw[wall] (0,\L) -- (\L,\L);
+        \draw[wall,red!75!black] (0,0) -- (0,\L);
+        \draw[wall,blue!75!black] (\L,0) -- (\L,\L);
+
+        % Thermal boundary conditions
+        \node[align=center,text=red!75!black]
+            at (-1.15,3)
+            {Hot wall\\[3pt]$T=T_h$\\$\theta=1$};
+
+        \node[align=center,text=blue!75!black]
+            at (7.15,3)
+            {Cold wall\\[3pt]$T=T_c$\\$\theta=0$};
+
+        \node[above,align=center] at (3,6.35)
+            {Adiabatic wall\\[3pt]
+            $\displaystyle \frac{\partial T}{\partial n}=0$};
+
+        \node[below,align=center] at (3,-0.35)
+            {Adiabatic wall\\[3pt]
+            $\displaystyle \frac{\partial T}{\partial n}=0$};
+
+        % Fluid and velocity boundary conditions
+        \node[align=center] at (3,3.55)
+            {\textbf{Water-filled cavity}\\[5pt]
+            $\mathrm{Pr}=6.2$\\[5pt]
+            $T_h>T_c$};
+
+        \node[align=center] at (3,2.25)
+            {No-slip on all walls\\[4pt]
+            $\mathbf{u}=\mathbf{0}$};
+
+        % Gravity
+        \draw[->,very thick] (8.3,4.8) -- (8.3,3.6)
+            node[midway,right] {$\mathbf{g}=-g\mathbf{e}_y$};
+
+        % Coordinate axes inside the cavity
+        \coordinate (O) at (0,0);
+        \draw[->,thick] (O) -- (1.15,0)
+            node[above] {$x$};
+        \draw[->,thick] (O) -- (0,1.15)
+            node[right] {$y$};
+        \node[below left] at (O) {$O$};
+
+        % Horizontal dimension
+        \draw[extension] (0,-0.25) -- (0,-2);
+        \draw[extension] (\L,-0.25) -- (\L,-2);
+        \draw[dimension] (0,-2) -- (\L,-2)
+            node[midway,fill=white,inner sep=3pt] {$L$};
+
+        % Vertical dimension
+        \draw[extension] (-0.15,0) -- (-2.65,0);
+        \draw[extension] (-0.15,\L) -- (-2.65,\L);
+        \draw[dimension] (-2.45,0) -- (-2.45,\L)
+            node[midway,fill=white,inner sep=3pt] {$L$};
+
+    \end{tikzpicture}
+    \caption{Pure-water square-cavity benchmark configuration. The geometry
+    and boundary conditions match Step0; the fluid Prandtl number is
+    changed to $Pr=6.2$.
+    All walls are stationary and impermeable.}
+    \label{fig:step2A_setup}
+\end{figure}
+
+\section{Studies and findings}
+
+\subsection{Mesh convergence}
+At $Ra=10^6$, refine the mesh until the mean hot-wall Nusselt number changes
+by less than $1\%$ between successive meshes. Record the element count and
+relative change; leave the first change blank.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mesh convergence for the pure-water benchmark at $Ra=10^6$ and
+    $Pr=6.2$.}
+    \label{tab:step2A_mesh}
+    \begin{tabular}{lrrr}
+        \toprule
+        Mesh & Elements & $\overline{Nu}_h$ & Change (\%) \\
+        \midrule
+        $32 \times 32$ & 1024 & 8.41630 & --- \\
+        $64 \times 64$ & 4096 & 9.04919 & 6.99 \\
+        $128 \times 128$ & 16384 & 9.19173 & 1.55  \\
+        $256 \times 256$ & 65536 & 9.21623 & 0.27 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Benchmark comparison}
+Compare the computed average hot-wall Nusselt number with the pure-water
+values reported by Ghalambaz et al.~\cite{ghalambaz2019}. The reference length
+is the cavity side length $L$, and the conductivity is that of the base fluid.
+The mesh is $256 \times 256$ for both Rayleigh numbers.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Pure-water benchmark against Ghalambaz et al. at $Pr=6.2$.}
+    \label{tab:step2A_validation}
+    \begin{tabular}{lrrr}
+        \toprule
+        $Ra$ & Present $\overline{Nu}_h$ & Reference $\overline{Nu}_h$
+        & Error (\%) \\
+        \midrule
+        $10^5$ & 4.7206 & 4.7206 & 0 \\
+        $10^6$ & 9.2162 & 9.2197 & 0.04 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Heat balance and flow fields}
+For each Rayleigh number, compare the heat entering through the hot wall with
+the heat leaving through the cold wall. Record the global heat imbalance and
+check it against the $0.1\%$ target. Plot streamlines and isotherms for the
+benchmark cases and compare their overall patterns with the reference.
+
+\bibliography{refs}
+
+\end{document}
