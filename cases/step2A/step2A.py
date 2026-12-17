@@ -1,8 +1,4 @@
 # Step 2A: Natural convection flow in a square enclosure
-# Objective:
-#
-# Establish that the coupled flow-temperature solver reproduces standard
-# natural convection behavior in a square cavity.
 #
 # The implementation uses Taylor-Hood Q2-Q1 element for momentum and continuity
 # and Q2 for temperature.

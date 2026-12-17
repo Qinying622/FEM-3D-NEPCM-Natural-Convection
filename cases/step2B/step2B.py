@@ -1,12 +1,6 @@
 # Step 2B: Natural convection flow in a square cavity with a NEPCM-water
 # mixture, without latent heat effects.
 # 
-# Objective: 
-# 
-# To validate the implementation of the NEPCM model by comparing the computed
-# average hot-wall Nusselt number with the pure-water values reported by
-# Ghalambaz et al. (2019).
-#
 # The implementation uses Taylor-Hood Q2-Q1 element for momentum and continuity
 # and Q2 for temperature.
 #

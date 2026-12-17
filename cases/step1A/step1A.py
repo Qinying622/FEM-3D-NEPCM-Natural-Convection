@@ -1,11 +1,6 @@
 # Step 1A: Natural convection flow of an air-filled cavity containing two
 # circular heated cylinders
 # 
-# Objective:
-#
-# Establish a verified baseline for natural convection around two internal
-# heated cylinders
-#
 # The implementation uses Taylor-Hood Q2-Q1 element for momentum and continuity
 # and Q2 for temperature.
 #
