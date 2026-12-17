@@ -40,6 +40,8 @@ from ufl import (
     CellDiameter,
     FacetNormal,
     Measure,
+    TestFunction,
+    TrialFunction,
     TestFunctions,
     TrialFunctions,
     derivative,
@@ -51,6 +53,7 @@ from ufl import (
     split,
     sqrt,
 )
+from utils import local_nusselt_2d
 
 # ---------------------- #
 # Create mesh using Gmsh #
@@ -66,8 +69,8 @@ xc1, yc1 = (L - d) / 2, L / 2
 xc2, yc2 = (L + d) / 2, L / 2
 
 # Mesh parameters
-h_bulk = L / 96 # Bulk mesh size
-h_cylinder = L / 384  # Mesh size around the cylinders
+h_bulk = L / 32 # Bulk mesh size
+h_cylinder = L / 1024  # Mesh size around the cylinders
 
 # Initialize Gmsh
 gmsh.initialize()
@@ -166,6 +169,9 @@ if comm.rank == model_rank:
 
     # Generate 2D mesh
     gmsh.model.mesh.generate(2)
+
+    # Set second order mesh
+    # gmsh.model.mesh.setOrder(2)
 
 # Import Gmsh mesh into DOLFINx
 mesh_data = gmshio.model_to_mesh(
@@ -290,6 +296,8 @@ petsc_options = {
     "snes_converged_reason": None,
 }
 
+fig, ax = plt.subplots(1, 2, figsize=(12, 5), constrained_layout=True)
+fig_Nu, ax_Nu = plt.subplots(1, 1, figsize=(6, 6), constrained_layout=True)
 Rayleighs = [1e3, 1e4, 3e4, 4e4, 4.5e4, 5e4, 7e4, 9e4, 1e5]
 for Rayleigh in Rayleighs:
     if msh.comm.rank == 0:
@@ -298,7 +306,7 @@ for Rayleigh in Rayleighs:
 
     # Instantiate problem and solver
     problem = NonlinearProblem(F, wk, bcs=bcs, J=J, 
-                               petsc_options_prefix="step0_", 
+                               petsc_options_prefix="step1A_", 
                                petsc_options=petsc_options)
     # Solve
     log.set_log_level(log.LogLevel.WARNING)
@@ -397,3 +405,187 @@ for Rayleigh in Rayleighs:
         print(f"Average Nusselt number on the cold wall: {Nu_avg3:.6f}", flush=True)
 
         print(f"Heat balance check: {imbalance:.6f}", flush=True)
+
+    # Plot the Nusselt number on the heated cylinders
+    s1, Nu1, xy1 = local_nusselt_2d(Th, msh, facet_tags, 4, L)
+    s2, Nu2, xy2 = local_nusselt_2d(Th, msh, facet_tags, 5, L)
+
+    theta1 = np.mod(
+    np.arctan2(xy1[:, 1] - yc1, xy1[:, 0] - xc1), 2 * np.pi
+    )
+    theta2 = np.mod(
+        np.arctan2(xy2[:, 1] - yc2, xy2[:, 0] - xc2), 2 * np.pi
+    )
+
+    # Reflect cylinder 2's angle so its symmetric points align with cylinder 1.
+    theta2_reflected = np.mod(np.pi - theta2, 2 * np.pi)
+
+
+    def periodic_interp(theta, values, query):
+        order = np.argsort(theta)
+        theta = theta[order]
+        values = values[order]
+
+        # Add a periodic endpoint so interpolation works across 0 and 2π.
+        theta_ext = np.r_[theta, theta[0] + 2 * np.pi]
+        values_ext = np.r_[values, values[0]]
+        query_ext = np.mod(query - theta[0], 2 * np.pi) + theta[0]
+
+        return np.interp(query_ext, theta_ext, values_ext)
+
+
+    theta = np.linspace(0, 2 * np.pi, 400, endpoint=False)
+    Nu1_plot = periodic_interp(theta1, Nu1, theta)
+    Nu2_plot = periodic_interp(theta2_reflected, Nu2, theta)
+
+    ax_Nu.plot(theta, Nu1_plot, label="Cylinder 1")
+    ax_Nu.plot(theta, Nu2_plot, "--", label="Cylinder 2, reflected")
+    ax_Nu.set(
+        xlabel=r"$\theta$ (rad), measured counter-clockwise from $+x$",
+        ylabel=r"$Nu_{\mathrm{local}}$",
+    )
+    ax_Nu.set_xticks(
+        [0, np.pi / 2, np.pi, 3 * np.pi / 2, 2 * np.pi],
+        ["0", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$"],
+    )
+    ax_Nu.legend()
+    ax_Nu.grid(alpha=0.25)
+
+    fig_Nu.tight_layout()
+    fig_Nu.savefig(f"result/local_nusselt_hot_wall_{Rayleigh:.0e}.pdf")
+    fig_Nu.savefig(f"result/local_nusselt_hot_wall_{Rayleigh:.0e}.png", dpi=300)
+    ax_Nu.clear()
+
+# ------------------------------ #
+# Plot streamlines and isotherms #
+# ------------------------------ #
+n_sample = 401
+x_sample = np.linspace(0., 1., n_sample)
+y_sample = np.linspace(0., 1., n_sample)
+X, Y = np.meshgrid(x_sample, y_sample)
+
+points = np.column_stack((
+    X.ravel(), Y.ravel(),
+    np.zeros(X.size)
+)).astype(np.float64)
+
+# Find a containing mesh cell for each plotting point.
+tree = geometry.bb_tree(msh, msh.topology.dim)
+candidates = geometry.compute_collisions_points(tree, points)
+collisions = geometry.compute_colliding_cells(
+    msh, candidates, points
+)
+
+cells = np.full(len(points), -1, dtype=np.int32)
+
+for i in range(len(points)):
+    containing_cells = collisions.links(i)
+    if len(containing_cells) > 0:
+        cells[i] = containing_cells[0]
+
+# Streamfunction space and homogeneous boundary condition.
+V_psi = functionspace(msh, ("Lagrange", 2))
+
+boundary_facets = locate_entities_boundary(
+    msh,
+    msh.topology.dim - 1,
+    lambda x: (
+        np.isclose(x[0], 0.0)
+        | np.isclose(x[0], 1.0)
+        | np.isclose(x[1], 0.0)
+        | np.isclose(x[1], 1.0)
+    ),
+)
+
+boundary_dofs = locate_dofs_topological(
+    V_psi, msh.topology.dim - 1, boundary_facets
+)
+
+bc_psi = dirichletbc(
+    PETSc.ScalarType(0.0), boundary_dofs, V_psi
+)
+
+psi_trial = TrialFunction(V_psi)
+psi_test = TestFunction(V_psi)
+
+vorticity = uh[1].dx(0) - uh[0].dx(1)
+
+a_psi = inner(
+    grad(psi_trial), grad(psi_test)
+) * dx
+
+L_psi = vorticity * psi_test * dx
+
+psi_problem = LinearProblem(
+    a_psi,
+    L_psi,
+    bcs=[bc_psi],
+    petsc_options_prefix="streamfunction_",
+    petsc_options={
+        "ksp_type": "preonly",
+        "pc_type": "lu",
+    },
+)
+
+psi_h = psi_problem.solve()
+psi_h.x.scatter_forward()
+
+psi_plot = psi_h.eval(points, cells).reshape(X.shape)
+theta_plot = Th.eval(points, cells).reshape(X.shape)
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5), squeeze=False, 
+                        constrained_layout=True)
+
+temperature_levels = np.linspace(0, 1.0, 11)
+
+psi_min = float(psi_plot.min())
+psi_max = float(psi_plot.max())
+print(f"Streamfunction min: {psi_min}, max: {psi_max}")
+
+if psi_max > psi_min:
+    psi_levels = np.linspace(psi_min, psi_max, 17)
+    axes[0, 0].contourf(X, Y, psi_plot, levels=psi_levels, cmap="coolwarm")
+    axes[0, 0].contour(X, Y, psi_plot, levels=psi_levels[1:-1], colors="black",
+                    linewidths=0.5, linestyles="solid")
+
+psi_abs_max = np.max(np.abs(psi_plot))
+axes[0, 0].set_title(
+    rf"$Ra={Rayleigh:.0e}$: streamlines"
+    "\n"
+    rf"$\max|\psi|\approx {psi_abs_max:.3f}$"
+)
+axes[0, 0].set_aspect("equal")
+axes[0, 0].set_xlim(0.0, 1.0)
+axes[0, 0].set_ylim(0.0, 1.0)
+axes[0, 0].set_xlabel("$X$")
+axes[0, 0].set_ylabel("$Y$")
+
+filled = axes[0, 1].contourf(
+    X, Y, theta_plot,
+    levels=temperature_levels,
+    cmap="coolwarm",
+    vmin=0.0,
+    vmax=1.0,
+)
+axes[0, 1].contour(
+    X, Y, theta_plot,
+    levels=temperature_levels[1:-1],
+    colors="black",
+    linewidths=0.5,
+)
+axes[0, 1].set_title(rf"$Ra={Rayleigh:.0e}$: isotherms")
+axes[0, 1].set_aspect("equal")
+axes[0, 1].set_xlim(0.0, 1.0)
+axes[0, 1].set_ylim(0.0, 1.0)
+axes[0, 1].set_xlabel("$X$")
+axes[0, 1].set_ylabel("$Y$")
+
+fig.colorbar(
+    filled,
+    ax=axes[:, 1].tolist(),
+    label=r"$\theta$",
+)
+
+plt.savefig(f"result/step1A_streamfunction_isotherms_{Rayleigh:.0e}.pdf")
+plt.savefig(f"result/step1A_streamfunction_isotherms_{Rayleigh:.0e}.png", dpi=300)
+plt.close(fig)
