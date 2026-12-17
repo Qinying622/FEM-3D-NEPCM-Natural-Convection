@@ -153,15 +153,15 @@ u_norm = sqrt(dot(uk, uk) + 1e-12)
 tau = 1 / (2*u_norm/h + 4/(h**2))
 
 F = (
-    Pr * inner(grad(uk), grad(v)) * dx
-    + inner(dot(grad(uk), uk), v) * dx
-    - inner(pk, div(v)) * dx
-    + inner(q, div(uk)) * dx
-    - Pr*Ra * inner(Tk, dot(ey, v)) * dx
-    + inner(dot(uk, grad(Tk)), theta) * dx
-    + inner(grad(Tk), grad(theta)) * dx
-    + tau * dot(uk, grad(theta)) * dot(uk, grad(Tk)) * dx
-    + tau * inner(grad(dot(uk, grad(theta))), grad(Tk)) * dx
+    Pr * inner(grad(uk), grad(v)) * dx  # Viscous term
+    + inner(dot(grad(uk), uk), v) * dx  # Convective term
+    - inner(pk, div(v)) * dx  # Pressure term
+    + inner(q, div(uk)) * dx  # Continuity equation
+    - Pr*Ra * inner(Tk, dot(ey, v)) * dx  # Buoyancy term
+    + inner(dot(uk, grad(Tk)), theta) * dx  # Convective term for temperature
+    + inner(grad(Tk), grad(theta)) * dx  # Diffusion term for temperature
+    + tau * dot(uk, grad(theta)) * dot(uk, grad(Tk)) * dx  # SUPG stabilisation for temperature
+    + tau * inner(grad(dot(uk, grad(theta))), grad(Tk)) * dx  # SUPG stabilisation for temperature
 )
 
 J = derivative(F, wk)
@@ -188,7 +188,7 @@ for Rayleigh in Rayleighs:
 
     # Instantiate problem and solver
     problem = NonlinearProblem(F, wk, bcs=bcs, J=J, 
-                            petsc_options_prefix="step0_", 
+                            petsc_options_prefix="step2A_", 
                             petsc_options=petsc_options)
     # Solve
     log.set_log_level(log.LogLevel.WARNING)
@@ -372,8 +372,8 @@ for Rayleigh in Rayleighs:
     ax_Nu.legend(frameon=False)
     ax_Nu.grid(alpha=0.25)
 
-fig.savefig(f"result/step0_velocity_profiles.pdf")
-fig.savefig(f"result/step0_velocity_profiles.png", dpi=300)
+fig.savefig(f"result/step2A_velocity_profiles.pdf")
+fig.savefig(f"result/step2A_velocity_profiles.png", dpi=300)
 fig_Nu.tight_layout()
 fig_Nu.savefig("result/local_nusselt_hot_wall.pdf")
 fig_Nu.savefig("result/local_nusselt_hot_wall.png", dpi=300)
@@ -511,7 +511,6 @@ fig.colorbar(
     label=r"$\theta$",
 )
 
-plt.savefig(f"result/step0_streamfunction_isotherms_{Rayleigh:.0e}.pdf")
-plt.savefig(f"result/step0_streamfunction_isotherms_{Rayleigh:.0e}.png", dpi=300)
+plt.savefig(f"result/step2A_streamfunction_isotherms_{Rayleigh:.0e}.pdf")
+plt.savefig(f"result/step2A_streamfunction_isotherms_{Rayleigh:.0e}.png", dpi=300)
 plt.close(fig)
-
