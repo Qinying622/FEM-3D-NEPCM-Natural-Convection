@@ -48,7 +48,7 @@ from ufl import (
 
 # Create mesh
 msh = create_rectangle(
-    MPI.COMM_WORLD, ((0, 0), (1, 1)), (64, 64), CellType.quadrilateral,
+    MPI.COMM_WORLD, ((0, 0), (1, 1)), (256, 256), CellType.quadrilateral,
     ghost_mode=GhostMode.none
 )
 
