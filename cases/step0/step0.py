@@ -93,14 +93,6 @@ bc_noslip = dirichletbc(
 W1 = W.sub(1)
 Q, _ = W1.collapse()
 pressure = Function(Q)
-pressure_point = locate_dofs_geometrical(
-    Q,
-    lambda x: np.logical_and(np.isclose(x[0], 0.), np.isclose(x[1], 0.))
-)
-bc_p = dirichletbc(
-    pressure,
-    locate_dofs_topological((W1, Q), msh.geometry.dim-1, pressure_point),
-    W1)
 pressure_dofs = locate_dofs_geometrical(
     (W1, Q),
     lambda x: np.logical_and(
