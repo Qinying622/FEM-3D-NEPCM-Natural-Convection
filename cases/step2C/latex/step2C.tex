@@ -1,0 +1,415 @@
+\documentclass[preprint,3p,number]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+% \usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[noabbrev,capitalize]{cleveref}
+\usepackage{lipsum}
+
+% Tikz libraries
+\usetikzlibrary{arrows.meta,patterns,calc}
+
+\bibliographystyle{elsarticle-num}
+
+\begin{document}
+
+\title{Natural convection of a water--NEPCM mixture with latent heat}
+\maketitle
+
+\section{Objective}
+
+\begin{itemize}
+    \item Extend Step2B by including the latent-heat contribution of the
+    NEPCM particles through a temperature-dependent effective heat capacity.
+    Quantify how the fusion temperature affects natural-convection heat
+    transfer in the water--NEPCM mixture.
+\end{itemize}
+
+\section{Goal}
+
+\begin{itemize}
+    \item Verify that the $\phi=0$ control reproduces Step2A, establish mesh
+    convergence and heat balance with latent heat active, and compare the
+    mean Nusselt number against Ghalambaz et al.~\cite{ghalambaz2019} for
+    matching parameters. Target a control-case Nusselt difference below
+    $1\%$, mesh changes below $1\%$, and heat imbalance below $0.1\%$.
+\end{itemize}
+
+\section{Problem configuration}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+            >=Latex,
+            font=\small,
+            wall/.style={line width=2pt},
+            dimension/.style={<->,thin},
+            extension/.style={thin,gray}
+        ]
+
+        % Geometry: square cavity
+        \def\L{6}
+
+        % Fluid domain
+        \fill[blue!3] (0,0) rectangle (\L,\L);
+
+        % Insulation hatching outside the horizontal walls
+        \fill[pattern=north east lines,pattern color=gray!65]
+            (0,-0.22) rectangle (\L,0);
+        \fill[pattern=north east lines,pattern color=gray!65]
+            (0,\L) rectangle (\L,{\L+0.22});
+
+        % Boundary walls
+        \draw[wall] (0,0) -- (\L,0);
+        \draw[wall] (0,\L) -- (\L,\L);
+        \draw[wall,red!75!black] (0,0) -- (0,\L);
+        \draw[wall,blue!75!black] (\L,0) -- (\L,\L);
+
+        % Thermal boundary conditions
+        \node[align=center,text=red!75!black]
+            at (-1.15,3)
+            {Hot wall\\[3pt]$T=T_h$\\$\theta=1$};
+
+        \node[align=center,text=blue!75!black]
+            at (7.15,3)
+            {Cold wall\\[3pt]$T=T_c$\\$\theta=0$};
+
+        \node[above,align=center] at (3,6.35)
+            {Adiabatic wall\\[3pt]
+            $\displaystyle \frac{\partial T}{\partial n}=0$};
+
+        \node[below,align=center] at (3,-0.35)
+            {Adiabatic wall\\[3pt]
+            $\displaystyle \frac{\partial T}{\partial n}=0$};
+
+        % Fluid and velocity boundary conditions
+        \node[align=center] at (3,3.55)
+            {\textbf{Water--NEPCM mixture}\\[5pt]
+            $\mathrm{Pr}=6.2$\\[5pt]
+            $\phi=0.05$\\[5pt]
+            $\theta_f=0.3,\;Ste=0.313$\\[5pt]
+            $T_h>T_c$};
+
+        \node[align=center] at (3,1.25)
+            {No-slip on all walls\\[4pt]
+            $\mathbf{u}=\mathbf{0}$};
+
+        % Gravity
+        \draw[->,very thick] (8.3,4.8) -- (8.3,3.6)
+            node[midway,right] {$\mathbf{g}=-g\mathbf{e}_y$};
+
+        % Coordinate axes inside the cavity
+        \coordinate (O) at (0,0);
+        \draw[->,thick] (O) -- (1.15,0)
+            node[above] {$x$};
+        \draw[->,thick] (O) -- (0,1.15)
+            node[right] {$y$};
+        \node[below left] at (O) {$O$};
+
+        % Horizontal dimension
+        \draw[extension] (0,-0.25) -- (0,-2);
+        \draw[extension] (\L,-0.25) -- (\L,-2);
+        \draw[dimension] (0,-2) -- (\L,-2)
+            node[midway,fill=white,inner sep=3pt] {$L$};
+
+        % Vertical dimension
+        \draw[extension] (-0.15,0) -- (-2.65,0);
+        \draw[extension] (-0.15,\L) -- (-2.65,\L);
+        \draw[dimension] (-2.45,0) -- (-2.45,\L)
+            node[midway,fill=white,inner sep=3pt] {$L$};
+
+    \end{tikzpicture}
+    \caption{Water--NEPCM mixture in the square cavity. Geometry and boundary
+    conditions match Steps 0, 2A, and 2B. The particle fraction is
+    $\phi=0.05$, and latent heat is active.
+    All walls are stationary and impermeable.}
+    \label{fig:step2C_setup}
+\end{figure}
+
+\section{Model and parameter choices}
+
+Represent the suspension as a homogeneous, dilute, single-phase mixture in
+local thermal equilibrium. Use water properties as the reference properties,
+so $Pr=6.2$ and $Ra$ retain the definitions used in Step2A. Evaluate the
+mixture properties using the relations of Ghalambaz et al.~\cite{ghalambaz2019}:
+\begin{equation}
+    \begin{aligned}
+    \rho_b
+        &= (1-\phi)\rho_f+\phi\rho_p,\\
+    (\rho C_p)_b^{\mathrm{sens}}
+        &= (1-\phi)\rho_f C_{p,f}
+        +\phi\rho_p C_{p,p}^{\mathrm{sens}},\\
+    \beta_b
+        &= (1-\phi)\beta_f+\phi\beta_p,\\
+    \frac{k_b}{k_f}
+        &= 1+N_c\phi,\\
+    \frac{\mu_b}{\mu_f}
+        &= 1+N_v\phi.
+    \end{aligned}
+\end{equation}
+Here $C_{p,p}^{\mathrm{sens}}$ is the sensible heat capacity of the core-shell
+particle. With latent heat active, the dimensionless heat-capacity ratio in
+the energy equation is temperature-dependent:
+\begin{equation}
+    \begin{aligned}
+    C_r(\theta)
+        &= (1-\phi)+\phi\lambda
+           +\frac{\phi}{\delta\,Ste}f(\theta),\\
+    f(\theta)
+        &= \frac{\pi}{2}
+           \sin\!\left[\frac{\pi}{\delta}
+           \left(\theta-\theta_f+\frac{\delta}{2}\right)\right]
+           \mathcal{I}_{[\theta_f-\delta/2,\,\theta_f+\delta/2]}(\theta).
+    \end{aligned}
+\end{equation}
+The indicator function is one inside the melting interval and zero outside
+it. Thus the latent-heat contribution is localized to the region where the
+local temperature lies within that interval. The sensible-only value is
+$C_r=0.97$ outside the interval for the selected mixture parameters.
+
+Use the default parameters from Ghalambaz et al.: $N_c=N_v=3$,
+$\rho_p/\rho_f=0.9$, $\lambda=0.4$, $Ste=0.313$, and $\delta=0.05$.
+Also use $\phi\beta_p/\beta_f=0$. The principal mixture case uses
+$\phi=0.05$ and the reference fusion temperature $\theta_f=0.3$. Run
+$\phi=0$ as a control; the latent term then vanishes and the case should
+recover Step2A. Keep the Step2B material and numerical settings unchanged
+when isolating the latent-heat effect.
+
+\section{Studies and findings}
+
+\subsection{Control against Step2A}
+At $\phi=0$, compare the hot-wall average Nusselt number at $Ra=10^5$ and
+$10^6$ with the Step2A results. Define Nusselt number using the cavity length
+$L$ and base-fluid conductivity $k_f$:
+\begin{equation}
+\begin{aligned}
+\overline{Nu}_h
+    &=-\frac{k_b}{k_f}
+      \int_0^1
+      \left.\frac{\partial\theta}{\partial X}\right|_{X=0}\,dY .
+\end{aligned}
+\end{equation}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Regression check: the $\phi=0$ Step2C control against Step2A.}
+    \label{tab:step2C_control}
+    \begin{tabular}{lrrr}
+        \toprule
+        $Ra$ & Step2C control & Step2A & Difference (\%) \\
+        \midrule
+        $10^5$ & 4.7210 & 4.7210 & 0.0 \\
+        $10^6$ & 9.2216 & 9.2216 & 0.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Mesh convergence}
+For $\phi=0.05$, $Ste=0.313$, $\delta=0.05$, and $\theta_f=0.3$ at
+$Ra=10^6$, refine the mesh until the average Nusselt number changes by less
+than $1\%$ between successive meshes. This high-Rayleigh-number case is the
+mesh check for the latent-heat calculations.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mesh convergence for the latent-heat NEPCM-water mixture at
+    $Ra=10^6$.}
+    \label{tab:step2C_mesh}
+    \begin{tabular}{lrrr}
+        \toprule
+        Mesh & Elements & $\overline{Nu}_h$ & Change (\%) \\
+        \midrule
+        $64 \times 64$ & 4096 & 10.183 & --- \\
+        $128 \times 128$ & 16384 & 10.135 & 0.47 \\
+        $256 \times 256$ & 65536 & 10.128 & 0.07 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Parameter sensitivity at $Ra=10^5$}
+Compare the mean hot-wall Nusselt number with the nine cases in
+Table~3 of Ghalambaz et al.~\cite{ghalambaz2019}. Hold $Pr=6.2$,
+$\phi=0.05$, and $\delta=0.05$ fixed. The first row gives the default
+case. For each row, compute the percentage error using
+\begin{equation}
+    \varepsilon_{Nu}
+        = 100\,\frac{\left|\overline{Nu}_h-\overline{Nu}_{\mathrm{ref}}\right|}
+                     {\overline{Nu}_{\mathrm{ref}}}.
+\end{equation}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mean hot-wall Nusselt numbers at $Ra=10^5$ and $\phi=0.05$.
+    Reference values are from Ghalambaz et al.~\cite{ghalambaz2019}.}
+    \label{tab:step2C_sensitivity}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}rrrrrrrrr@{}}
+        \toprule
+        $Ste$ & $\theta_f$ & $\lambda$ & $\rho_p/\rho_f$ & $N_c$ & $N_v$
+        & $\overline{Nu}_{\mathrm{ref}}$ & Present $\overline{Nu}_h$
+        & Error (\%) \\
+        \midrule
+        0.313 & 0.3 & 0.4 & 0.9 & 3 & 3 & 5.1932 & 5.1929 & 0.01 \\
+        0.313 & 0.3 & 0.4 & 0.9 & 3 & 6 & 5.0030 & 5.0044 & 0.03 \\
+        0.313 & 0.3 & 0.4 & 0.9 & 6 & 3 & 5.6533 & 5.6540 & 0.01 \\
+        0.313 & 0.3 & 0.4 & 0.9 & 6 & 6 & 5.4477 & 5.4480 & 0.01 \\
+        0.313 & 0.3 & 0.4 & 0.7 & 3 & 3 & 5.1933 & 5.1930 & 0.01 \\
+        0.313 & 0.3 & 0.3 & 0.9 & 3 & 3 & 5.1864 & 5.1863 & 0.00 \\
+        0.313 & 0.2 & 0.4 & 0.9 & 3 & 3 & 5.1022 & 5.1026 & 0.01 \\
+        0.313 & 0.1 & 0.4 & 0.9 & 3 & 3 & 4.9550 & 4.9554 & 0.01 \\
+        0.200 & 0.3 & 0.4 & 0.9 & 3 & 3 & 5.3541 & 5.3540 & 0.00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Comparison with Ghalambaz et al.}
+At $\phi=0.05$, $Ste=0.313$, $\delta=0.05$, and $\theta_f=0.3$, compare the
+computed mean hot-wall Nusselt number with Ghalambaz et al.~\cite{ghalambaz2019}
+at $Ra=10^5$ and $10^6$. This is the primary benchmark for the latent-heat
+implementation.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mean hot-wall Nusselt numbers with latent heat. The reference
+    values are from Ghalambaz et al.~\cite{ghalambaz2019}, Table~3 for
+    $Ra=10^5$ and the finest mesh ($400\times400$) in Table~1 for $Ra=10^6$.
+    For the latter, we assume the authors' default $\theta_f=0.3$ because
+    their Table~1 does not specify the fusion temperature.}
+    \label{tab:step2C_benchmark}
+    \begin{tabular}{lrrr}
+        \toprule
+        $Ra$ & Present $\overline{Nu}_h$ & Reference $\overline{Nu}_h$ &
+        Difference (\%) \\
+        \midrule
+        $10^5$ & 5.1929 & 5.1932 & 0.01 \\
+        $10^6$ & 10.128 & 10.127 & 0.01 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[p]
+    \centering
+
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../result/fig5/theta_f03/step2C_streamfunction_isotherms_heat_capacity_ratio_1e+05.png}
+        \caption{$\theta_f=0.3$}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../result/fig5/theta_f05/step2C_streamfunction_isotherms_heat_capacity_ratio_1e+05.png}
+        \caption{$\theta_f=0.5$}
+    \end{subfigure}
+
+    \caption{Streamlines (left), isotherms (centre), and phase-change
+    regions (right) for two dimensionless fusion temperatures at $Ra=10^5$,
+    $\phi=0.05$, and $Ste=0.313$. The red region indicates the temperature
+    interval over which the NEPCM particles undergo phase change.}
+    \label{fig:step2C_streamfunction_isotherms_heat_capacity_ratio}
+\end{figure}
+
+\begin{figure}
+    \centering
+
+    \includegraphics[width=\linewidth]{../result/fig6/step2C_local_nusselt_profiles.png}
+    \caption{Local Nusselt number distributions along the hot and cold
+    walls for three dimensionless fusion temperatures, $\theta_f=0.1$, $0.3$,
+    and $0.5$, at $Ra=10^5$, $\phi=0.05$, and $Ste=0.313$.}
+    \label{fig:step2C_local_nusselt_profiles}
+\end{figure}
+
+
+\subsection{Effect of fusion temperature}
+At fixed $Ra=10^5$ and $10^6$, vary $\theta_f$ over a symmetric set of values
+in $(0,1)$, for example $0.1$, $0.25$, $0.3$, $0.5$, $0.7$, $0.75$, and
+$0.9$. Keep $\phi$, $Ste$, and $\delta$ fixed. Plot the mean Nusselt number
+against $\theta_f$ and compare the response with the trends reported by
+Ghalambaz et al. The symmetric pairs also provide a check on the expected
+symmetry of the differentially heated cavity.
+
+\subsection{Heat balance and flow fields}
+For the benchmark case, report heat entering through the hot wall, heat
+leaving through the cold wall, and the global imbalance. Plot streamlines,
+isotherms, and $C_r(\theta)$ contours to show where phase change occurs.
+Compare these fields and the mean Nusselt number with Step2B to isolate the
+effect of latent heat.
+
+\begin{figure}[p]
+    \centering
+
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../result/fig5/theta_f03/step2C_streamfunction_isotherms_heat_capacity_ratio_1e+05.png}
+        \caption{$Ra=10^5$}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../result/fig5/theta_f03/step2C_streamfunction_isotherms_heat_capacity_ratio_1e+06.png}
+        \caption{$Ra=10^6$}
+    \end{subfigure}
+
+    \caption{Streamlines (left), isotherms (centre), and phase-change
+    regions (right) for the water--NEPCM suspension at (a) $Ra=10^5$ and (b)
+    $Ra=10^6$, with $\theta_f=0.3$, $\phi=0.05$, and $Ste=0.313$.}
+    \label{fig:step2C_flow_fields}
+\end{figure}
+
+\subsection{Comparison of Steps 2A, 2B and 2C}
+\Cref{tab:step2C_comparison} compares pure water (Step2A) with a suspension
+of particle volume fraction $\phi=0.05$ without latent heat (Step2B) and
+with latent heat (Step2C). All three cases use the base-fluid conductivity
+$k_f$ to define $\overline{Nu}_h$. Step2C uses $\theta_f=0.3$, $Ste=0.313$
+and $\delta=0.05$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mean hot-wall Nusselt numbers and relative increases between
+    steps. Each percentage uses the first step in the indicated pair as
+    its baseline.}
+    \label{tab:step2C_comparison}
+    \small
+    \begin{tabular}{@{}lrrrrrr@{}}
+        \toprule
+        & \multicolumn{3}{c}{$\overline{Nu}_h$}
+        & \multicolumn{3}{c}{Increase (\%)} \\
+        \cmidrule(lr){2-4}\cmidrule(l){5-7}
+        $Ra$ & Step2A & Step2B & Step2C
+        & 2A to 2B & 2B to 2C & 2A to 2C \\
+        \midrule
+        $10^5$ & 4.7210 & 4.8625 & 5.1929 & 3.00 & 6.79 & 10.00 \\
+        $10^6$ & 9.2216 & 9.5756 & 10.128 & 3.84 & 5.77 &  9.83 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Summary}
+At $\phi=0$, Step2C reproduced the pure-water results at both Rayleigh
+numbers to four decimal places. At $Ra=10^6$ and $\phi=0.05$, refining
+the mesh from $128\times128$ to $256\times256$ changed $\overline{Nu}_h$
+by $0.07\%$. Across the nine cases in \cref{tab:step2C_sensitivity},
+the largest relative difference from Ghalambaz et al.~\cite{ghalambaz2019}
+was $0.03\%$.
+
+At both Rayleigh numbers, enabling latent heat produced a larger relative
+increase in heat transfer than changing the mixture properties alone.
+At $\theta_f=0.3$, the full NEPCM model increased $\overline{Nu}_h$
+relative to pure water by $10.00\%$ at $Ra=10^5$ and $9.83\%$ at $Ra=10^6$.
+At $Ra=10^5$, raising $\theta_f$ from $0.3$ to $0.5$ shifted the
+phase-change region from the lower part of the cavity towards its centre
+(\cref{fig:step2C_streamfunction_isotherms_heat_capacity_ratio}).
+
+\clearpage
+\bibliography{refs}
+
+\end{document}
