@@ -1,0 +1,52 @@
+{
+  "source_xdmf": "results/nepcm_cavity.xdmf",
+  "source_hdf5": "results/nepcm_cavity.h5",
+  "parameters": {
+    "Pr": 6.2,
+    "Ra": 100000.0,
+    "phi": 0.03,
+    "Ste": 0.313,
+    "theta_f": 0.3,
+    "delta": 0.05,
+    "density_ratio": 0.9,
+    "lambda": 0.4,
+    "Nc": 3.0,
+    "Nv": 3.0
+  },
+  "field_storage": {
+    "mesh_points": 169,
+    "triangles": 288,
+    "velocity_storage_components": 3,
+    "used_velocity_components": [
+      "U",
+      "V"
+    ],
+    "stored_fields_are_nodal_visualization_data": true,
+    "exported_field_order": "P1 interpolants; wall gradients are computed from exported theta"
+  },
+  "nusselt_method": {
+    "paper_equations": "Eqs. (28)-(30), PDF p. 743",
+    "local_sign_convention": "Nu_y = -(1 + Nc*phi) * dtheta/dX at both X=0 and X=1",
+    "conductivity_ratio_kb_over_kf": 1.09,
+    "wall_integration": "edge-length-weighted integral of piecewise-constant P1 boundary flux",
+    "hot_wall_average": 4.2217851738139816,
+    "cold_wall_average": 4.156551561686748,
+    "hot_minus_cold_average": 0.06523361212723344,
+    "absolute_heat_balance_difference": 0.06523361212723344,
+    "relative_heat_balance_difference_percent": 1.5571971904835302,
+    "hot_wall_length": 1.0,
+    "cold_wall_length": 1.0
+  },
+  "plots": [
+    "temperature_contours.png",
+    "velocity_magnitude_contours.png",
+    "pressure_contours.png",
+    "heat_capacity_contours.png",
+    "velocity_streamlines.png"
+  ],
+  "data_files": [
+    "nodal_fields.csv",
+    "local_nusselt_walls.csv"
+  ],
+  "paper_validation_performed": false
+}

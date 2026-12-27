@@ -1,0 +1,83 @@
+{
+  "model": "2D dimensionless NEPCM-water natural convection",
+  "parameters": {
+    "Pr": 6.2,
+    "Ra": 100000.0,
+    "phi": 0.03,
+    "Ste": 0.313,
+    "theta_f": 0.3,
+    "delta": 0.05,
+    "density_ratio": 0.9,
+    "lambda": 0.4,
+    "Nc": 3.0,
+    "Nv": 3.0
+  },
+  "mesh": {
+    "nx": 12,
+    "ny": 12,
+    "cell_type": "triangle"
+  },
+  "pressure_reference": "P=0 at (X,Y)=(0,1), one P1 pressure dof",
+  "solver": {
+    "type": "PETSc SNES Newton line search with backtracking",
+    "converged_reason": 3,
+    "converged": true,
+    "iterations": 5,
+    "final_residual_norm": 9.825333415139568e-06,
+    "pressure_reference_dofs_local": [
+      2040
+    ],
+    "continuation_history": [
+      {
+        "Ra": 1000.0,
+        "converged": true,
+        "iterations": 4,
+        "residual_norm": 5.698415910038613e-09
+      },
+      {
+        "Ra": 10000.0,
+        "converged": true,
+        "iterations": 8,
+        "residual_norm": 1.8925436803808545e-07
+      },
+      {
+        "Ra": 25000.0,
+        "converged": true,
+        "iterations": 6,
+        "residual_norm": 7.10332812145514e-06
+      },
+      {
+        "Ra": 50000.0,
+        "converged": true,
+        "iterations": 7,
+        "residual_norm": 3.25646486880188e-06
+      },
+      {
+        "Ra": 75000.0,
+        "converged": true,
+        "iterations": 9,
+        "residual_norm": 1.1630550777230982e-06
+      },
+      {
+        "Ra": 100000.0,
+        "converged": true,
+        "iterations": 5,
+        "residual_norm": 9.825333415139568e-06
+      }
+    ],
+    "direct_target_attempt": {
+      "converged": false,
+      "reason": -5,
+      "iterations": 50,
+      "residual_norm": 112.75846174437733
+    }
+  },
+  "field_file": "nepcm_cavity.xdmf",
+  "fields": [
+    "velocity",
+    "pressure",
+    "theta",
+    "velocity_magnitude",
+    "Cr"
+  ]
+}

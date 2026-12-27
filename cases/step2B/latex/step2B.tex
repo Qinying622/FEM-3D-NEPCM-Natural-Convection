@@ -11,6 +11,8 @@
 \usepackage{siunitx}
 \usepackage[noabbrev,capitalize]{cleveref}
 \usepackage{lipsum}
+\usepackage{placeins}
+\usepackage{float}
 
 % Tikz libraries
 \usetikzlibrary{arrows.meta,patterns,calc}
@@ -210,13 +212,17 @@ number changes by less than $1\%$ between successive meshes.
     \end{tabular}
 \end{table}
 
-\subsection{Effect of particle loading}
-Compare $\phi=0$ and $\phi=0.05$ at $Ra=10^5$ and $10^6$. Report the
-average Nusselt number and its percentage change relative to the pure-water
-control. Interpret the change using the sensible mixture properties; latent
-heat is disabled.
+\FloatBarrier
 
-\begin{table}[htbp]
+\subsection{Effect of particle loading}
+
+Compare $\phi=0$ and $\phi=0.05$ at $Ra=10^5$ and $10^6$.
+Report the average Nusselt number and its percentage
+change relative to the pure-water control. Interpret the
+change using the sensible mixture properties; latent heat
+is disabled.
+
+\begin{table}[!htbp]
     \centering
     \caption{Effect of NEPCM particle loading without latent heat.}
     \label{tab:step2B_loading}
@@ -231,11 +237,181 @@ heat is disabled.
     \end{tabular}
 \end{table}
 
+\FloatBarrier
+
 \subsection{Heat balance and flow fields}
 For $\phi=0.05$, compare heat entering through the hot wall with heat leaving
 through the cold wall. Record the global imbalance and check it against the
 $0.1\%$ target. Plot streamlines and isotherms and discuss changes relative
 to Step2A.
+
+
+\subsection{Heat balance}
+
+The global heat balance was evaluated by comparing the heat entering
+through the hot wall, $Q_h$, with the heat leaving through the cold
+wall, $Q_c$. The percentage heat imbalance is calculated as
+
+\begin{equation}
+\varepsilon_Q =
+\frac{|Q_h-Q_c|}{|Q_h|}\times 100\%.
+\end{equation}
+
+Table~\ref{tab:step2B_heat_balance} presents the heat balance results
+for the NEPCM-water mixture with $\phi=0.05$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Heat balance results for the NEPCM-water mixture.}
+\label{tab:step2B_heat_balance}
+\begin{tabular}{cccccc}
+\toprule
+$Ra$ & $Q_h$ & $Q_c$ & $Nu_h$ & $Nu_c$ & Imbalance (\%) \\
+\midrule
+$10^3$ & 1.22271 & 1.22271 & 1.22271 & 1.22271 & $1.31\times10^{-11}$ \\
+$10^4$ & 2.31479 & 2.31479 & 2.31479 & 2.31479 & $3.80\times10^{-12}$ \\
+$10^5$ & 4.86246 & 4.86246 & 4.86246 & 4.86246 & $4.57\times10^{-13}$ \\
+$10^6$ & 9.57561 & 9.57561 & 9.57561 & 9.57561 & $1.74\times10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results show that the heat entering through the hot wall is
+approximately equal to the heat leaving through the cold wall for
+all Rayleigh numbers. The maximum heat imbalance is
+$1.31\times10^{-11}\%$, which is significantly below the specified
+0.1\% tolerance. This confirms that the numerical solutions satisfy
+the global heat conservation requirement.
+
+\FloatBarrier
+
+\subsection{Streamlines and isotherms}
+
+Figure~\ref{fig:step2B_flow_fields} presents the streamlines and
+isotherms of the NEPCM-water mixture at different Rayleigh numbers.
+The streamlines illustrate the fluid circulation inside the cavity,
+while the isotherms show the temperature distribution.
+
+
+\begin{figure}[!htbp]
+\centering
+
+\begin{subfigure}{0.78\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {../result/step2B_streamfunction_isotherms_1e+03.png}
+    \caption{$Ra=10^3$}
+\end{subfigure}
+
+\medskip
+
+\begin{subfigure}{0.78\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {../result/step2B_streamfunction_isotherms_1e+04.png}
+    \caption{$Ra=10^4$}
+\end{subfigure}
+
+\medskip
+
+\begin{subfigure}{0.78\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {../result/step2B_streamfunction_isotherms_1e+05.png}
+    \caption{$Ra=10^5$}
+\end{subfigure}
+
+\medskip
+
+\begin{subfigure}{0.78\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {../result/step2B_streamfunction_isotherms_1e+06.png}
+    \caption{$Ra=10^6$}
+\end{subfigure}
+
+\caption{Streamlines and isotherms of the NEPCM-water mixture
+($\phi=0.05$) at different Rayleigh numbers.}
+\label{fig:step2B_flow_fields}
+\end{figure}
+
+\FloatBarrier
+
+As the Rayleigh number increases, buoyancy-driven convection becomes
+stronger, resulting in increased fluid circulation within the cavity.
+The temperature distribution also changes as convection becomes
+more dominant relative to thermal conduction. These results
+demonstrate the influence of the Rayleigh number on the flow and
+thermal behaviour of the NEPCM-water mixture.
+
+\FloatBarrier
+
+\subsection{Centreline velocity profiles}
+
+The horizontal and vertical velocity profiles along the cavity
+centreline are presented in Fig.~\ref{fig:step2B_velocity}. The
+horizontal velocity is evaluated along $x=0.5$, while the vertical
+velocity is evaluated along $y=0.5$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]
+{../result/step2B_velocity_profiles.png}
+\caption{Centreline horizontal and vertical velocity profiles
+at different Rayleigh numbers.}
+\label{fig:step2B_velocity}
+\end{figure}
+
+The maximum centreline velocity increases with the Rayleigh number.
+The maximum horizontal velocity increases from 3.13 at $Ra=10^3$
+to 83.70 at $Ra=10^6$, while the maximum vertical velocity
+increases from 3.14 to 233.99. This indicates that stronger
+buoyancy forces enhance fluid motion within the cavity.
+
+\FloatBarrier
+
+\subsection{Local Nusselt number distribution}
+
+Figure~\ref{fig:step2B_local_nusselt} shows the local Nusselt number
+distribution along the hot wall for different Rayleigh numbers.
+The local Nusselt number describes the variation of heat transfer
+along the heated boundary.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]
+{../result/local_nusselt_hot_wall.png}
+\caption{Local Nusselt number distribution along the hot wall
+at different Rayleigh numbers.}
+\label{fig:step2B_local_nusselt}
+\end{figure}
+
+The local heat transfer distribution varies along the hot wall due
+to the non-uniform temperature gradient. As the Rayleigh number
+increases, the overall heat transfer becomes stronger, consistent
+with the increase in the average Nusselt number.
+
+\FloatBarrier
+
+\subsection{Discussion of findings}
+
+The numerical results demonstrate that the NEPCM-water mixture
+exhibits enhanced heat transfer compared with the pure-water
+control when latent heat is disabled. At $\phi=0.05$, the average
+hot-wall Nusselt number increases by 3.00\% at $Ra=10^5$ and
+3.84\% at $Ra=10^6$.
+
+This enhancement is associated with the modified effective
+thermophysical properties of the mixture, particularly its thermal
+conductivity and viscosity. Since the latent-heat contribution is
+disabled, the observed differences are attributed to the sensible
+mixture-property effects rather than phase-change heat storage.
+
+Furthermore, the mesh convergence study shows that the Nusselt
+number changes by only 0.06\% between the $128\times128$ and
+$256\times256$ meshes. Together with the negligible heat imbalance,
+these results demonstrate satisfactory mesh independence and
+global heat conservation for the selected numerical model.
 
 \bibliography{refs}
 

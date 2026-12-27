@@ -11,6 +11,8 @@
 \usepackage{siunitx}
 \usepackage[noabbrev,capitalize]{cleveref}
 \usepackage{lipsum}
+\usepackage{float}
+\usepackage{placeins}
 
 % Tikz libraries
 \usetikzlibrary{arrows.meta,patterns,calc}
@@ -179,6 +181,166 @@ For each Rayleigh number, compare the heat entering through the hot wall with
 the heat leaving through the cold wall. Record the global heat imbalance and
 check it against the $0.1\%$ target. Plot streamlines and isotherms for the
 benchmark cases and compare their overall patterns with the reference.
+
+\subsection{Heat balance}
+
+The global heat balance is evaluated by comparing the heat
+entering through the hot wall with the heat leaving through
+the cold wall. The relative heat imbalance is calculated as
+
+\begin{equation}
+    \varepsilon_Q =
+    \frac{|Q_{\mathrm{in}}-Q_{\mathrm{out}}|}
+    {(Q_{\mathrm{in}}+Q_{\mathrm{out}})/2}
+    \times 100\%.
+\end{equation}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Steady-state heat balance for the pure-water
+    benchmark at $Pr=6.2$.}
+    \label{tab:step2A_heat_balance}
+    \begin{tabular}{lrrr}
+        \toprule
+        $Ra$ & $Q_{\mathrm{in}}$ & $Q_{\mathrm{out}}$
+        & $\varepsilon_Q$ (\%) \\
+        \midrule
+        $10^3$ & 1.11781 & 1.11781 & 0.0 \\
+        $10^4$ & 2.27390 & 2.27390 & 0.0 \\
+        $10^5$ & 4.72102 & 4.72102 & 0.0 \\
+        $10^6$ & 9.22164 & 9.22164 & 0.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Streamlines and isotherms}
+
+The streamlines and isotherms are examined to illustrate
+the flow structure and temperature distribution inside
+the cavity at different Rayleigh numbers.
+
+\begin{figure}[!htbp]
+    \centering
+
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {../result/step2A_streamfunction_isotherms_1e+03.png}
+        \caption{$Ra=10^3$}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {../result/step2A_streamfunction_isotherms_1e+04.png}
+        \caption{$Ra=10^4$}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {../result/step2A_streamfunction_isotherms_1e+05.png}
+        \caption{$Ra=10^5$}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}{0.78\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {../result/step2A_streamfunction_isotherms_1e+06.png}
+        \caption{$Ra=10^6$}
+    \end{subfigure}
+
+    \caption{Streamlines (left) and isotherms (right) for
+    the pure-water square cavity at $Pr=6.2$.}
+    \label{fig:step2A_streamlines_isotherms}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Centreline velocity profiles}
+
+The horizontal and vertical velocity distributions along
+the cavity centreline are examined to evaluate the
+development of the natural convection flow.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {../result/step2A_velocity_profiles.png}
+    \caption{Velocity profiles at $x=0.5$ (left) and
+    $y=0.5$ (right) for different Rayleigh numbers.}
+    \label{fig:step2A_velocity_profiles}
+\end{figure}
+
+\subsection{Local Nusselt number distribution}
+
+The local Nusselt number along the hot wall is examined
+to investigate the variation of heat transfer with
+vertical position.
+
+\FloatBarrier
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {../result/local_nusselt_hot_wall.png}
+    \caption{Local Nusselt number distribution along the
+    hot wall for different Rayleigh numbers at $Pr=6.2$.}
+    \label{fig:step2A_local_nusselt}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Discussion of findings}
+
+The mesh convergence study at $Ra=10^6$ demonstrates
+that the mean hot-wall Nusselt number becomes increasingly
+stable with mesh refinement. The relative change decreases
+from $3.08\%$ for the $64\times64$ mesh to $0.58\%$ for
+the $128\times128$ mesh and further to $0.09\%$ for the
+$256\times256$ mesh. Since the change between the
+$128\times128$ and $256\times256$ meshes is below $1\%$,
+the mesh refinement criterion is satisfied.
+
+The benchmark comparison shows good agreement between
+the present numerical results and the reference values
+reported by Ghalambaz et al.~\cite{ghalambaz2019}.
+The relative errors are $0.01\%$ and $0.02\%$ at
+$Ra=10^5$ and $Ra=10^6$, respectively. Both errors are
+within the specified $1\%$ tolerance, indicating that
+the solver can reproduce the pure-water benchmark results
+at $Pr=6.2$.
+
+The heat balance results show that the heat entering through
+the hot wall is equal to the heat leaving through the cold
+wall for all Rayleigh numbers at the reported precision.
+Consequently, the calculated heat imbalance is 0.00\% for
+all cases. This indicates that the numerical solutions
+satisfy the global heat conservation requirement and meet
+the specified heat imbalance target of less than 0.1\%.
+
+The streamlines, isotherms and centreline velocity
+profiles provide further information about the flow
+structure and temperature distribution as the Rayleigh
+number increases. The streamlines show the formation of a single circulating
+convection cell within the cavity, with the fluid rising
+along the heated wall and descending along the cooled wall.
+As the Rayleigh number increases, the circulation becomes
+stronger, resulting in more concentrated streamlines.
+The isotherms also become increasingly distorted, indicating
+stronger convective heat transfer compared with conduction.
+The centreline velocity profiles illustrate the variation
+of horizontal and vertical velocity components across the
+cavity for the different Rayleigh numbers.
+
+Overall, the mesh convergence and benchmark comparison
+provide evidence that the numerical solver can reproduce
+the pure-water natural convection benchmark. This
+establishes a baseline for the subsequent implementation
+of NEPCM properties and phase-change effects.
 
 \bibliography{refs}
 

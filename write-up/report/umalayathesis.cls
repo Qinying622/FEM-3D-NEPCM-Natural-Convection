@@ -358,7 +358,7 @@
 \newcommand{\english@declaration@page}{%
   \chapter*{\vskip1em\raggedright DECLARATION BY THE CANDIDATE}
   {
-    \noindent I, STUDENT NAME, hereby declare 
+    \noindent I, CHEW QIN YING, hereby declare 
     that except where due acknowledgement has been made, the work presented in 
     this thesis is my own and has not been submitted previously in whole or in 
     part, to qualify for another academic award. \newline
@@ -368,8 +368,8 @@
     thesis project. \newline \newline
 
     \noindent Date: \date{\today} \hspace{3cm} Signature: \hfill \newline
-    \noindent {\color{white}{Date: \date{\today}}} \hspace{3cm} Full Name: STUDENT NAME \hfill \newline
-    \noindent {\color{white}{Date: \date{\today}}} \hspace{3cm} NRIC No: STUDENT IC NO \hfill \newline
+    \noindent {\color{white}{Date: \date{\today}}} \hspace{3cm} Full Name: CHEW QIN YING \hfill \newline
+    \noindent {\color{white}{Date: \date{\today}}} \hspace{3cm} NRIC No: 040622-07-0086 \hfill \newline
     \noindent Date: \date{\today} \hspace{3cm} Supervisor's Signature and Stamp: \hfill
   }
 \clearpage}

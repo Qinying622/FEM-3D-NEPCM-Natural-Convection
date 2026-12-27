@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="288" NodesPerElement="3">
+        <DataItem Dimensions="288 3" NumberType="Int" Format="HDF">nepcm_cavity.h5:/Mesh/mesh/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="169 2" Format="HDF">nepcm_cavity.h5:/Mesh/mesh/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="velocity" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="velocity" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="velocity" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="169 3" Format="HDF">nepcm_cavity.h5:/Function/velocity/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="pressure" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="pressure" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="pressure" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="169 1" Format="HDF">nepcm_cavity.h5:/Function/pressure/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="theta" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="theta" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="theta" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="169 1" Format="HDF">nepcm_cavity.h5:/Function/theta/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="velocity_magnitude" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="velocity_magnitude" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="velocity_magnitude" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="169 1" Format="HDF">nepcm_cavity.h5:/Function/velocity_magnitude/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Cr" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Cr" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Cr" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="169 1" Format="HDF">nepcm_cavity.h5:/Function/Cr/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>
