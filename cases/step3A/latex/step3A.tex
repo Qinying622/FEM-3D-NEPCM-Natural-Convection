@@ -1,16 +1,15 @@
+
 \documentclass[preprint,3p,number]{elsarticle}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{subcaption}
-% \usepackage{hyperref}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \usepackage{booktabs}
 \usepackage{siunitx}
 \usepackage[noabbrev,capitalize]{cleveref}
-
 
 % Tikz libraries
 \usetikzlibrary{arrows.meta,patterns,calc}
@@ -23,19 +22,30 @@
 \title{Pure water in a cavity with two heated circular cylinders}
 \maketitle
 
+% ============================================================
 \section{Objective}
+% ============================================================
+
 \begin{itemize}
-    \item Combine the Step1A geometry with the Step2A water model. Establish the heat transfer from each cylinder before adding particles.
+    \item Combine the Step1A geometry with the Step2A water model.
+    Establish the heat transfer from each cylinder before adding
+    particles.
 \end{itemize}
 
+% ============================================================
 \section{Goal}
+% ============================================================
+
 \begin{itemize}
-    \item Compare the two cylinder means and the reflected local profiles. Record the water reference for Steps 3B, 3C and 4A.
-    \item Target changes below $1\%$ in both cylinder means on refinement
-    and a global heat imbalance below $0.1\%$.
+    \item Compare the two cylinder means and the reflected local
+    profiles. Record the water reference for Steps 3B, 3C and 4A.
+    \item Target changes below $1\%$ in both cylinder means on
+    refinement and a global heat imbalance below $0.1\%$.
 \end{itemize}
 
+% ============================================================
 \section{Problem configuration}
+% ============================================================
 
 \begin{figure}[htbp]
     \centering
@@ -46,16 +56,15 @@
         dimension/.style={<->,thin},
         extension/.style={thin,gray}
     ]
-        % Drawing dimensions: L = 6, R/L = 0.10
         \def\L{6}
-        \def\rx{0.6}\def\ry{0.6}
+        \def\rx{0.6}
+        \def\ry{0.6}
         \coordinate (C1) at (1.5,3);
         \coordinate (C2) at (4.5,3);
 
-        % Pure water
         \fill[blue!3] (0,0) rectangle (\L,\L);
 
-        % Insulation: left, right, and bottom walls
+        % Insulated walls
         \fill[pattern=north east lines,pattern color=gray!65]
             (-0.20,0) rectangle (0,\L);
         \fill[pattern=north east lines,pattern color=gray!65]
@@ -80,7 +89,9 @@
         \node[above=2pt] at (C2) {$2$};
 
         \node[left=8pt] at (0,3) {$y=L/2$};
-        \draw[->] (C1) -- ++(-45:\rx) node[midway,below left,inner sep=1pt] {$R$};
+        \draw[->] (C1) -- ++(-45:\rx)
+            node[midway,below left,inner sep=1pt] {$R$};
+
         % Centre-to-centre spacing
         \draw[extension] (1.5,2.4) -- (1.5,1.85);
         \draw[extension] (4.5,2.4) -- (4.5,1.85);
@@ -88,7 +99,6 @@
             node[midway,fill=blue!3,inner sep=2pt]
             {$d=0.50L$};
 
-        % Thermal boundary labels
         \node[above,align=center,text=blue!75!black]
             at (3,6.15)
             {Cold top wall\\[2pt]$T=T_c,\quad \theta=0$};
@@ -104,7 +114,6 @@
             {Other cavity walls: adiabatic\\[2pt]
              $\displaystyle \frac{\partial T}{\partial n}=0$};
 
-        % Fluid and no-slip conditions
         \node[align=center] at (3,5.25)
             {\textbf{Pure water}\\[2pt]$Pr=6.2$};
 
@@ -117,10 +126,8 @@
             node[midway,right] {$\mathbf{g}$};
 
         % Coordinate axes
-        \draw[->,thick] (0,0) -- (0.85,0)
-            node[above] {$x$};
-        \draw[->,thick] (0,0) -- (0,0.85)
-            node[right] {$y$};
+        \draw[->,thick] (0,0) -- (0.85,0) node[above] {$x$};
+        \draw[->,thick] (0,0) -- (0,0.85) node[right] {$y$};
         \node[below left] at (0,0) {$O$};
 
         % Cavity dimensions
@@ -135,40 +142,54 @@
             node[midway,fill=white,inner sep=2pt] {$L$};
     \end{tikzpicture}
 
-
     \caption{Two heated circular cylinders in a square cavity.
     The cold top wall removes heat from the fluid. Hatching denotes
     insulation. Both heaters have the same radius.}
     \label{fig:step3A_setup}
 \end{figure}
+
 Each cylinder has radius $R=0.10L$. The centres are
 $(0.25L,0.50L)$ and $(0.75L,0.50L)$, as in Step1A.
 
+% ============================================================
 \section{Model and parameter choices}
-Use the steady two-dimensional incompressible Boussinesq model with
-water as the reference fluid. Define $\theta=(T-T_c)/(T_h-T_c)$,
-$Pr=\nu_f/\alpha_f=6.2$ and $Ra=g\beta_f(T_h-T_c)L^3/(\nu_f\alpha_f)$.
-Scale velocity by $\alpha_f/L$ and pressure by $\rho_f(\alpha_f/L)^2$.
-With gradients taken in dimensionless coordinates, the equations are
+% ============================================================
+
+Use the steady two-dimensional incompressible Boussinesq model
+with water as the reference fluid. Define
+$\theta=(T-T_c)/(T_h-T_c)$,
+$Pr=\nu_f/\alpha_f=6.2$ and
+$Ra=g\beta_f(T_h-T_c)L^3/(\nu_f\alpha_f)$.
+
+Scale velocity by $\alpha_f/L$ and pressure by
+$\rho_f(\alpha_f/L)^2$. With gradients taken in dimensionless
+coordinates, the equations are
+
 \begin{equation}
     \begin{aligned}
         \nabla\cdot\mathbf{u} &= 0,\\
         r_\rho(\mathbf{u}\cdot\nabla)\mathbf{u}
             &= -\nabla P + Pr\,r_\mu\nabla^2\mathbf{u}
                + Ra\,Pr\,r_\beta\,\theta\mathbf{e}_y,\\
-        C_r\,\mathbf{u}\cdot\nabla\theta &= r_k\nabla^2\theta .
+        C_r\,\mathbf{u}\cdot\nabla\theta
+            &= r_k\nabla^2\theta .
     \end{aligned}
 \end{equation}
-Here $r_j=j_b/j_f$ for $j\in\{\rho,\mu,\beta,k\}$ and
+
+Here $r_j=j_b/j_f$ for
+$j\in\{\rho,\mu,\beta,k\}$ and
 $C_r=(\rho C_p)_b/(\rho C_p)_f$.
-Set $\phi=0$ and $r_\rho=r_\mu=r_\beta=r_k=C_r=1$ to recover
+
+Set $\phi=0$ and
+$r_\rho=r_\mu=r_\beta=r_k=C_r=1$ to recover
 the pure-water model of Step2A \cite{ghalambaz2019}.
 
-
 \subsection{Heat-transfer measures}
-Use $L$ and $k_f$ for all cases. Let $\mathbf{n}$ point out of the fluid,
-$\Gamma_i$ denote heater $i$, and $\Gamma_c$ the cold top wall.
-All lengths below are scaled by $L$.
+
+Use $L$ and $k_f$ for all cases. Let $\mathbf{n}$ point out
+of the fluid, $\Gamma_i$ denote heater $i$, and $\Gamma_c$
+the cold top wall. All lengths below are scaled by $L$.
+
 \begin{equation}
     \begin{aligned}
         Nu_i &= r_k\nabla\theta\cdot\mathbf{n}\big|_{\Gamma_i},
@@ -179,80 +200,215 @@ All lengths below are scaled by $L$.
         & Q_h &= Q_1+Q_2 .
     \end{aligned}
 \end{equation}
-Use the actual perimeter $P_i$ of each heater. The combined mean
-$\overline{Nu}=Q_h/(P_1+P_2)$ measures heat transfer per unit surface
-length. For a matched reference, report the signed change
-$E_Q=100(Q_h/Q_{h,\mathrm{ref}}-1)$ in percent.
 
+Use the actual perimeter $P_i$ of each heater. The combined mean
+$\overline{Nu}=Q_h/(P_1+P_2)$ measures heat transfer per unit
+surface length. For a matched reference, report the signed change
+
+\begin{equation}
+    E_Q=100\left(\frac{Q_h}{Q_{h,\mathrm{ref}}}-1\right).
+\end{equation}
+
+% ============================================================
 \section{Studies and findings}
+% ============================================================
 
 \subsection{Mesh convergence}
-Start at $Ra=10^5$ with $\phi=0$. Refine the bulk and heater
-boundaries together. For each cylinder use
-$\delta_i=100|\overline{Nu}_{i,\mathrm{fine}}-
-\overline{Nu}_{i,\mathrm{coarse}}|/\overline{Nu}_{i,\mathrm{fine}}$.
-Check the highest reported $Ra$ and the smallest clearance separately
-if they differ from this case.
+
+The mesh convergence study was performed at $Ra=10^5$ with
+$\phi=0$. The bulk and cylinder boundary mesh sizes were refined
+together. Four meshes were generated and evaluated using the
+average Nusselt numbers of both cylinders.
+
+For each refinement level, the relative change was calculated as
+
+\begin{equation}
+    \delta_i =
+    100\frac{
+    |\overline{Nu}_{i,\mathrm{fine}}
+    -\overline{Nu}_{i,\mathrm{coarse}}|}
+    {\overline{Nu}_{i,\mathrm{fine}}}.
+\end{equation}
 
 \begin{table}[htbp]
     \centering
-    \caption{Mesh refinement for Step3A. Record the element type and
-    geometry order alongside the selected mesh.}
+    \caption{Mesh convergence results at $Ra=10^5$ and $Pr=6.2$.}
     \label{tab:step3A_mesh}
     \small
     \begin{tabular}{@{}lrrrrrrr@{}}
         \toprule
-        Mesh & $h_b/L$ & $h_s/L$ & Elements & $\overline{Nu}_1$
-        & $\delta_1$ (\%) & $\overline{Nu}_2$ & $\delta_2$ (\%) \\
+        Mesh & $h_b/L$ & $h_s/L$ & Elements
+        & $\overline{Nu}_1$ & $\delta_1$ (\%)
+        & $\overline{Nu}_2$ & $\delta_2$ (\%) \\
         \midrule
-        1 & $1/32$  & $1/128$ & --- & --- & --- & --- & --- \\
-        2 & $1/64$  & $1/256$ & --- & --- & --- & --- & --- \\
-        3 & $1/96$  & $1/384$ & --- & --- & --- & --- & --- \\
-        4 & $1/128$ & $1/512$ & --- & --- & --- & --- & --- \\
+        1 & $1/32$  & $1/128$ & 8,286
+          & 1.807490 & -- & 1.807531 & -- \\
+        2 & $1/64$  & $1/256$ & 32,070
+          & 1.812917 & 0.29933 & 1.812976 & 0.30035 \\
+        3 & $1/96$  & $1/384$ & 71,456
+          & 1.814520 & 0.08834 & 1.814521 & 0.08513 \\
+        4 & $1/128$ & $1/512$ & 126,364
+          & 1.815214 & 0.03822 & 1.815256 & 0.04049 \\
         \bottomrule
     \end{tabular}
 \end{table}
-Here $h_b$ and $h_s$ denote the target mesh sizes in the bulk and
-on the heater surfaces, respectively.
 
-\subsection{Heat balance}
-Report positive heat rates and compute
-$\varepsilon_Q=100|Q_h-Q_c|/Q_h$ in percent.
-Start with $Ra=10^3,10^4,10^5$ and extend to $10^6$ if a steady
-solution can be established. Record any unresolved cases explicitly.
+Here $h_b$ and $h_s$ denote the target mesh sizes in the bulk
+and on the heater surfaces, respectively.
+
+The relative changes between Mesh 3 and Mesh 4 were approximately
+$0.038\%$ for cylinder 1 and $0.040\%$ for cylinder 2.
+Both values are below the target of $1\%$.
+
+Therefore, Mesh 4 was selected for the subsequent
+Rayleigh-number study.
+
+\subsection{Heat balance and Rayleigh-number study}
+
+The selected Mesh 4 was used to investigate the effect of
+Rayleigh number on heat transfer. The cases
+$Ra=10^3$, $10^4$ and $10^5$ converged successfully.
+
+The heat imbalance was calculated using
+
+\begin{equation}
+    \varepsilon_Q =
+    100\frac{|Q_h-Q_c|}{Q_h}.
+\end{equation}
 
 \begin{table}[htbp]
     \centering
-    \caption{Heat balance and cylinder means for Step3A at $\phi=0$.}
+    \caption{Heat balance and cylinder mean Nusselt numbers
+    for Mesh 4 at $Pr=6.2$.}
     \label{tab:step3A_balance}
+    \small
     \begin{tabular}{@{}lrrrrrr@{}}
         \toprule
-        $Ra$ & $Q_1$ & $Q_2$ & $Q_c$ & $\varepsilon_Q$ (\%)
+        $Ra$ & $Q_1$ & $Q_2$ & $Q_c$
+        & $\varepsilon_Q$ (\%)
         & $\overline{Nu}_1$ & $\overline{Nu}_2$ \\
         \midrule
-        $10^3$ & --- & --- & --- & --- & --- & --- \\
-        $10^4$ & --- & --- & --- & --- & --- & --- \\
-        $10^5$ & --- & --- & --- & --- & --- & --- \\
-        $10^6$ & --- & --- & --- & --- & --- & --- \\
+        $10^3$ & 1.101602 & 1.101629 & 2.205669
+        & 0.110659 & 1.753281 & 1.753325 \\
+
+        $10^4$ & 1.104236 & 1.104263 & 2.210942
+        & 0.110663 & 1.757474 & 1.757517 \\
+
+        $10^5$ & 1.140514 & 1.140541 & 2.283589
+        & 0.111102 & 1.815214 & 1.815256 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
+The combined mean Nusselt numbers were 1.753303, 1.757495
+and 1.815235 for $Ra=10^3$, $10^4$ and $10^5$, respectively.
+
+The mean Nusselt numbers increased with Rayleigh number,
+indicating an enhancement in heat transfer as buoyancy-driven
+convection became more significant.
+
+The heat imbalance remained approximately $0.11\%$ for all
+three cases. This is slightly above the target of $0.1\%$.
+
+The $Ra=10^6$ case was not completed in this preliminary study.
+The nonlinear solver did not converge using Mesh 3, while the
+Mesh 4 simulation was terminated because of memory limitations.
+Therefore, no converged heat-transfer result is reported for
+$Ra=10^6$.
+
 \subsection{Local heat transfer and symmetry}
-Parameterise each surface by $(x_i+a\cos t,y_i+b\sin t)$, with
-$a=b=R$ for a circle. For a symmetric steady solution, compare
-$Nu_1(t)$ with $Nu_2((\pi-t)\bmod 2\pi)$.
-Check whether any discrepancy persists under refinement.
+
+Parameterise each surface by
+$(x_i+R\cos t,y_i+R\sin t)$.
+
+For a symmetric steady solution, compare
+
+\begin{equation}
+    Nu_1(t)
+    \quad \text{with} \quad
+    Nu_2((\pi-t)\bmod 2\pi).
+\end{equation}
+
+The local Nusselt number distributions were obtained for the
+three converged Rayleigh-number cases. The profiles of the
+two cylinders were reflected to compare their corresponding
+angular positions.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]
+        {../result/local_nusselt/step3A_local_Nu_mesh4_Ra_1e+03.png}
+        \caption{$Ra=10^3$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]
+        {../result/local_nusselt/step3A_local_Nu_mesh4_Ra_1e+04.png}
+        \caption{$Ra=10^4$}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]
+        {../result/local_nusselt/step3A_local_Nu_mesh4_Ra_1e+05.png}
+        \caption{$Ra=10^5$}
+    \end{subfigure}
+    \caption{Local Nusselt number distributions on the two
+    heated cylinders for the converged Mesh 4 cases.}
+    \label{fig:step3A_local_nu}
+\end{figure}
 
 \subsection{Flow and temperature fields}
-Compare the two plumes and the recirculation above each heater as $Ra$ increases.
-% Insert plots from ../result/ here after completing the simulations.
+
+The velocity and temperature solutions were used to obtain
+the streamfunction and temperature contour plots.
+
+The flow and thermal fields for the three converged cases
+are presented in \cref{fig:step3A_fields}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]
+        {../result/flow_fields/step3A_flow_mesh4_Ra_1e+03.png}
+        \caption{$Ra=10^3$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]
+        {../result/flow_fields/step3A_flow_mesh4_Ra_1e+04.png}
+        \caption{$Ra=10^4$}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]
+        {../result/flow_fields/step3A_flow_mesh4_Ra_1e+05.png}
+        \caption{$Ra=10^5$}
+    \end{subfigure}
+    \caption{Streamfunction and temperature fields for the
+    converged Mesh 4 cases.}
+    \label{fig:step3A_fields}
+\end{figure}
 
 \subsection{Effect of buoyancy}
-Compare each water case with the water solution at $Ra=10^3$. Use Step1A only as a separate air comparison at matched $Ra$.
+
+The heat-transfer rates were compared with the lowest
+Rayleigh-number case, $Ra=10^3$, as the reference.
+
 \begin{table}[htbp]
     \centering
-    \caption{Water cases relative to the lowest Rayleigh number.}
+    \caption{Heat-transfer comparison relative to the
+    $Ra=10^3$ water case using Mesh 4.}
     \label{tab:step3A_comparison}
     \small
     \begin{tabular}{@{}lrrrrr@{}}
@@ -260,18 +416,49 @@ Compare each water case with the water solution at $Ra=10^3$. Use Step1A only as
         $Ra$ & $\overline{Nu}_1$ & $\overline{Nu}_2$
         & $Q_{h,\mathrm{ref}}$ & $Q_h$ & $E_Q$ (\%) \\
         \midrule
-        $10^3$ & --- & --- & --- & --- & --- \\
-        $10^4$ & --- & --- & --- & --- & --- \\
-        $10^5$ & --- & --- & --- & --- & --- \\
-        $10^6$ & --- & --- & --- & --- & --- \\
+        $10^3$ & 1.753281 & 1.753325
+        & 2.203231 & 2.203231 & 0.000 \\
+
+        $10^4$ & 1.757474 & 1.757517
+        & 2.203231 & 2.208498 & 0.239 \\
+
+        $10^5$ & 1.815214 & 1.815256
+        & 2.203231 & 2.281055 & 3.532 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
+The total heat transfer increased as the Rayleigh number
+increased. Relative to the $Ra=10^3$ case, the total heat
+transfer increased by approximately $0.239\%$ at $Ra=10^4$
+and $3.532\%$ at $Ra=10^5$.
+
+% ============================================================
 \section{Summary}
-% Record the accepted mesh, largest heat imbalance and matched comparison.
-% State which cases converged and give the physical explanation for the trend.
+% ============================================================
+
+A mesh convergence study was completed using four mesh
+refinement levels at $Ra=10^5$. The relative changes between
+Mesh 3 and Mesh 4 were below $0.05\%$ for both cylinder
+mean Nusselt numbers. Mesh 4 was therefore selected for
+the Rayleigh-number study.
+
+The Mesh 4 simulations at $Ra=10^3$, $10^4$ and $10^5$
+converged successfully. The combined mean Nusselt number
+increased from 1.753303 to 1.815235 as the Rayleigh number
+increased, indicating enhanced heat transfer due to
+buoyancy-driven convection.
+
+The heat imbalance for the three cases was approximately
+$0.11\%$, slightly exceeding the target of $0.1\%$.
+
+The $Ra=10^6$ case remains unresolved in this preliminary
+report. Mesh 3 did not achieve nonlinear convergence, while
+the Mesh 4 simulation was terminated due to memory
+limitations. Further investigation is required before
+reporting a converged result at this Rayleigh number.
 
 \clearpage
 \bibliography{refs}
+
 \end{document}
