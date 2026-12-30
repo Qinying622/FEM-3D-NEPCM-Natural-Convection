@@ -1,0 +1,149 @@
+Info    : Meshing 1D...                                                                                                                        
+Info    : [  0%] Meshing curve 5 (Ellipse)
+Info    : [ 20%] Meshing curve 6 (Ellipse)
+Info    : [ 40%] Meshing curve 7 (Line)
+Info    : [ 60%] Meshing curve 8 (Line)
+Info    : [ 70%] Meshing curve 9 (Line)
+Info    : [ 90%] Meshing curve 10 (Line)
+Info    : Done meshing 1D (Wall 0.00196063s, CPU 0.000944s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Frontal-Delaunay)
+Info    : Done meshing 2D (Wall 1.83931s, CPU 1.75659s)
+Info    : 55249 nodes 110506 elements
+Number of elements: 109084
+Solving for Ra = 1000.0
+  0 SNES Function norm 9.683389989556e+01
+  1 SNES Function norm 3.091965714947e-04
+  2 SNES Function norm 1.213702434250e-07
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_RELATIVE iterations 2
+Number of interations: 2
+Heat entering through the hot cylinder 1: 1.102261
+Average Nusselt number on cylinder 1: 1.754310
+Heat entering through the hot cylinder 2: 1.102262
+Average Nusselt number on cylinder 2: 1.754311
+Heat exiting through the cold wall: -2.205688
+Average Nusselt number on the cold wall: -2.205688
+Heat balance check: 0.052888
+/home/qinying622/FEM-3D-NEPCM-Natural-Convection/cases/step1A/step1A.py:449: UserWarning: The figure layout has changed to tight
+  fig_Nu.tight_layout()
+Solving for Ra = 10000.0
+  0 SNES Function norm 4.996258752575e+01
+  1 SNES Function norm 2.188571400019e-02
+  2 SNES Function norm 1.395151163313e-05
+  3 SNES Function norm 2.043851848844e-11
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_ABS iterations 3
+Number of interations: 3
+Heat entering through the hot cylinder 1: 1.104838
+Average Nusselt number on cylinder 1: 1.758411
+Heat entering through the hot cylinder 2: 1.104838
+Average Nusselt number on cylinder 2: 1.758411
+Heat exiting through the cold wall: -2.210869
+Average Nusselt number on the cold wall: -2.210869
+Heat balance check: 0.054006
+Solving for Ra = 30000.0
+  0 SNES Function norm 1.110854554211e+02
+  1 SNES Function norm 3.003418719832e-01
+  2 SNES Function norm 1.762114519531e-03
+  3 SNES Function norm 5.608756416614e-07
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_RELATIVE iterations 3
+Number of interations: 3
+Heat entering through the hot cylinder 1: 1.121149
+Average Nusselt number on cylinder 1: 1.784370
+Heat entering through the hot cylinder 2: 1.121152
+Average Nusselt number on cylinder 2: 1.784375
+Heat exiting through the cold wall: -2.243698
+Average Nusselt number on the cold wall: -2.243698
+Heat balance check: 0.062354
+Solving for Ra = 40000.0
+  0 SNES Function norm 5.506501206195e+01
+  1 SNES Function norm 2.460559260176e+00
+  2 SNES Function norm 2.808924645828e-01
+  3 SNES Function norm 3.613697688886e-03
+  4 SNES Function norm 2.403250302957e-06
+  5 SNES Function norm 8.578930565158e-12
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+Number of interations: 5
+Heat entering through the hot cylinder 1: 1.225758
+Average Nusselt number on cylinder 1: 1.950862
+Heat entering through the hot cylinder 2: 1.225767
+Average Nusselt number on cylinder 2: 1.950876
+Heat exiting through the cold wall: -2.454100
+Average Nusselt number on the cold wall: -2.454100
+Heat balance check: 0.105040
+Solving for Ra = 45000.0
+  0 SNES Function norm 2.719244433218e+01
+  1 SNES Function norm 1.268520041418e+00
+  2 SNES Function norm 1.830720552791e-01
+  3 SNES Function norm 7.790698399509e-03
+  4 SNES Function norm 2.139341635895e-05
+  5 SNES Function norm 1.054697739977e-10
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_ABS iterations 5
+Number of interations: 5
+Heat entering through the hot cylinder 1: 1.339612
+Average Nusselt number on cylinder 1: 2.132067
+Heat entering through the hot cylinder 2: 1.339588
+Average Nusselt number on cylinder 2: 2.132029
+Heat exiting through the cold wall: -2.683065
+Average Nusselt number on the cold wall: -2.683065
+Heat balance check: 0.144275
+Solving for Ra = 50000.0
+  0 SNES Function norm 2.665205545296e+01
+  1 SNES Function norm 8.364508941930e-01
+  2 SNES Function norm 6.506473788505e-02
+  3 SNES Function norm 5.596724565166e-04
+  4 SNES Function norm 5.207695527602e-08
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_RELATIVE iterations 4
+Number of interations: 4
+Heat entering through the hot cylinder 1: 1.429084
+Average Nusselt number on cylinder 1: 2.274468
+Heat entering through the hot cylinder 2: 1.429085
+Average Nusselt number on cylinder 2: 2.274469
+Heat exiting through the cold wall: -2.862990
+Average Nusselt number on the cold wall: -2.862990
+Heat balance check: 0.168652
+Solving for Ra = 70000.0
+  0 SNES Function norm 1.039580242811e+02
+  1 SNES Function norm 5.899992829203e+00
+  2 SNES Function norm 2.516611817931e+00
+  3 SNES Function norm 1.005614727027e-01
+  4 SNES Function norm 4.855424801984e-04
+  5 SNES Function norm 1.764208637763e-08
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_RELATIVE iterations 5
+Number of interations: 5
+Heat entering through the hot cylinder 1: 1.668241
+Average Nusselt number on cylinder 1: 2.655099
+Heat entering through the hot cylinder 2: 1.668248
+Average Nusselt number on cylinder 2: 2.655110
+Heat exiting through the cold wall: -3.343529
+Average Nusselt number on the cold wall: -3.343529
+Heat balance check: 0.210987
+Solving for Ra = 90000.0
+  0 SNES Function norm 9.826014746247e+01
+  1 SNES Function norm 1.443210453077e+00
+  2 SNES Function norm 1.871008269151e-01
+  3 SNES Function norm 7.761502983782e-05
+  4 SNES Function norm 1.388038855376e-09
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_RELATIVE iterations 4
+Number of interations: 4
+Heat entering through the hot cylinder 1: 1.831016
+Average Nusselt number on cylinder 1: 2.914165
+Heat entering through the hot cylinder 2: 1.831024
+Average Nusselt number on cylinder 2: 2.914176
+Heat exiting through the cold wall: -3.669934
+Average Nusselt number on the cold wall: -3.669934
+Heat balance check: 0.215566
+Solving for Ra = 100000.0
+  0 SNES Function norm 4.808325236031e+01
+  1 SNES Function norm 2.706359966940e-01
+  2 SNES Function norm 4.180309378582e-03
+  3 SNES Function norm 7.641355041175e-08
+  Nonlinear step1A_ solve converged due to CONVERGED_FNORM_RELATIVE iterations 3
+Number of interations: 3
+Heat entering through the hot cylinder 1: 1.897059
+Average Nusselt number on cylinder 1: 3.019275
+Heat entering through the hot cylinder 2: 1.897066
+Average Nusselt number on cylinder 2: 3.019287
+Heat exiting through the cold wall: -3.802099
+Average Nusselt number on the cold wall: -3.802099
+Heat balance check: 0.210155
+Streamfunction min: -5.169214043251381, max: 5.169101884543627
