@@ -1,0 +1,56 @@
+Number of elements: 65536
+Solving for Ra = 1000.0
+  0 SNES Function norm 4.325384951094e+01
+  1 SNES Function norm 4.352532789375e-02
+  2 SNES Function norm 3.021906435440e-02
+  3 SNES Function norm 2.002482493186e-03
+  4 SNES Function norm 8.798093174566e-06
+  5 SNES Function norm 1.879879968936e-08
+Number of interations: 5
+Heat entering through the hot wall: 1.2778334469134685
+Average Nusselt number through the hot wall: 1.277833446913473
+Heat exiting through cold wall: 1.2778340423923373
+Average Nusselt number through the cold wall: 1.2778340423923418
+Heat imbalance: 4.66e-05%
+Streamfunction min: -0.9772356280512002, max: 7.96539550441869e-07
+u_max at x = 0.5: 3.026840894784179
+v_max at y = 0.5: 3.106087268509002
+Solving for Ra = 10000.0
+  0 SNES Function norm 6.566882267335e+01
+  1 SNES Function norm 1.182099069278e+00
+  2 SNES Function norm 4.020059827912e-01
+  3 SNES Function norm 6.723315765953e-02
+  4 SNES Function norm 2.576646310356e-02
+  5 SNES Function norm 9.542711461569e-03
+  6 SNES Function norm 7.992043756982e-04
+  7 SNES Function norm 2.202802600121e-06
+  8 SNES Function norm 2.034685490099e-08
+Number of interations: 8
+Heat entering through the hot wall: 2.576878431525917
+Average Nusselt number through the hot wall: 2.5768784315259263
+Heat exiting through cold wall: 2.5768903497060247
+Average Nusselt number through the cold wall: 2.576890349706034
+Heat imbalance: 4.63e-04%
+Streamfunction min: -4.602639625753253, max: 1.7329636218864802e-06
+u_max at x = 0.5: 14.932230560230643
+v_max at y = 0.5: 17.087503539045603
+Solving for Ra = 100000.0
+  0 SNES Function norm 6.441667242063e+02
+  1 SNES Function norm 7.642636364103e+00
+  2 SNES Function norm 3.204953412458e+00
+  3 SNES Function norm 6.497888712140e-01
+  4 SNES Function norm 1.944287387927e-01
+  5 SNES Function norm 3.531756644307e-02
+  6 SNES Function norm 2.213364755314e-02
+  7 SNES Function norm 3.976187771276e-03
+  8 SNES Function norm 2.106405918542e-05
+  9 SNES Function norm 5.062681545278e-07
+Number of interations: 9
+Heat entering through the hot wall: 5.354047811857941
+Average Nusselt number through the hot wall: 5.35404781185796
+Heat exiting through cold wall: 5.354081420088803
+Average Nusselt number through the cold wall: 5.354081420088821
+Heat imbalance: 6.28e-04%
+Streamfunction min: -10.597868012239028, max: 2.9724503676872114e-06
+u_max at x = 0.5: 35.95372361989062
+v_max at y = 0.5: 64.1901477184072

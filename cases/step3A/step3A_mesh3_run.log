@@ -1,0 +1,54 @@
+========== STEP3A: Ra=1e6 USING MESH 3 ==========
+
+Creating mesh3: h_bulk/L=0.0104167, h_cylinder/L=0.00260417
+Info    : Meshing 1D...                                                                                                                        
+Info    : [  0%] Meshing curve 5 (Ellipse)
+Info    : [ 20%] Meshing curve 6 (Ellipse)
+Info    : [ 40%] Meshing curve 7 (Line)
+Info    : [ 60%] Meshing curve 8 (Line)
+Info    : [ 70%] Meshing curve 9 (Line)
+Info    : [ 90%] Meshing curve 10 (Line)
+Info    : Done meshing 1D (Wall 0.00146483s, CPU 0.000541s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Frontal-Delaunay)
+Info    : Done meshing 2D (Wall 1.1139s, CPU 1.07843s)
+Info    : 36161 nodes 72330 elements
+Mesh elements: 71456
+
+[mesh3] Solving Ra=1e+06
+  0 SNES Function norm 7.281142369547e+01
+  1 SNES Function norm 2.508582784399e+01
+  2 SNES Function norm 2.451068646273e+01
+  3 SNES Function norm 2.448570439750e+01
+  4 SNES Function norm 2.434538607906e+01
+  5 SNES Function norm 2.352507375431e+01
+  6 SNES Function norm 2.327337800929e+01
+  7 SNES Function norm 2.294581031187e+01
+  8 SNES Function norm 2.294173713410e+01
+  9 SNES Function norm 2.294074644233e+01
+ 10 SNES Function norm 2.294047299007e+01
+ 11 SNES Function norm 2.294043106384e+01
+ 12 SNES Function norm 2.294042546624e+01
+ 13 SNES Function norm 2.294042476045e+01
+ 14 SNES Function norm 2.294042466281e+01
+ 15 SNES Function norm 2.294042433015e+01
+ 16 SNES Function norm 2.294042428712e+01
+ 17 SNES Function norm 2.294042428271e+01
+ 18 SNES Function norm 2.294042427901e+01
+ 19 SNES Function norm 2.294042427285e+01
+ 20 SNES Function norm 2.294042427029e+01
+ 21 SNES Function norm 2.294042426996e+01
+ 22 SNES Function norm 2.294042426995e+01
+ 23 SNES Function norm 2.294042426984e+01
+ 24 SNES Function norm 2.294042426983e+01
+ 25 SNES Function norm 2.294042426983e+01
+  Nonlinear mesh3_1e+06_ solve did not converge due to DIVERGED_LINE_SEARCH iterations 25
+Traceback (most recent call last):
+  File "/home/qinying622/FEM-3D-NEPCM-Natural-Convection/cases/step3A/step3A_mesh3.py", line 604, in <module>
+    main()
+  File "/home/qinying622/FEM-3D-NEPCM-Natural-Convection/cases/step3A/step3A_mesh3.py", line 591, in main
+    result = solve_case(
+             ^^^^^^^^^^^
+  File "/home/qinying622/FEM-3D-NEPCM-Natural-Convection/cases/step3A/step3A_mesh3.py", line 309, in solve_case
+    raise RuntimeError(
+RuntimeError: SNES did not converge: Ra=1e+06, reason=-6
