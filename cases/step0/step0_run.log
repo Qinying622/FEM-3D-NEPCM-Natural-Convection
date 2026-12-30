@@ -1,0 +1,68 @@
+Solving for Ra = 1000.0
+  0 SNES Function norm 2.775211258770e+01
+  1 SNES Function norm 1.392274034996e-01
+  2 SNES Function norm 2.071909161406e-03
+  3 SNES Function norm 4.372899684347e-06
+  4 SNES Function norm 9.336956283820e-12
+  5 SNES Function norm 2.797827504744e-13
+Number of interations: 5
+Average Nusselt number on hot boundary: 1.1177835201259743
+u_max at x = 0.5: 3.649362524780433
+v_max at y = 0.5: 3.697036742706369
+Heat entering through the hot wall: 0.00013228797393283954
+Average Nusselt number through the hot wall: 0.0001322879739328405
+Heat exiting through cold wall: 0.00013228797393620984
+Average Nusselt number through the cold wall: 0.0001322879739362108
+Solving for Ra = 10000.0
+  0 SNES Function norm 1.595927980105e+01
+  1 SNES Function norm 2.828886792826e+00
+  2 SNES Function norm 4.737745511483e-01
+  3 SNES Function norm 1.415847285463e-02
+  4 SNES Function norm 1.928818538568e-05
+  5 SNES Function norm 3.230646847407e-11
+  6 SNES Function norm 2.173764853641e-12
+Number of interations: 6
+Average Nusselt number on hot boundary: 2.2446662639924564
+u_max at x = 0.5: 16.182943646428733
+v_max at y = 0.5: 19.625042428535696
+Heat entering through the hot wall: 0.0006159747755987017
+Average Nusselt number through the hot wall: 0.0006159747755987061
+Heat exiting through cold wall: 0.0006159747756017796
+Average Nusselt number through the cold wall: 0.0006159747756017839
+Solving for Ra = 100000.0
+  0 SNES Function norm 1.563409028078e+02
+  1 SNES Function norm 1.575887866907e+01
+  2 SNES Function norm 3.050496689751e+00
+  3 SNES Function norm 2.353961343227e-01
+  4 SNES Function norm 6.427383302874e-03
+  5 SNES Function norm 9.387956574269e-07
+  6 SNES Function norm 2.038266494382e-11
+  7 SNES Function norm 1.308384498152e-11
+Number of interations: 7
+Average Nusselt number on hot boundary: 4.519626780379402
+u_max at x = 0.5: 34.741018303790455
+v_max at y = 0.5: 68.63388445210133
+Heat entering through the hot wall: 0.0025202709921131683
+Average Nusselt number through the hot wall: 0.002520270992113186
+Heat exiting through cold wall: 0.0025202709921191137
+Average Nusselt number through the cold wall: 0.0025202709921191314
+Solving for Ra = 1000000.0
+  0 SNES Function norm 1.538854473730e+03
+  1 SNES Function norm 1.215566001641e+02
+  2 SNES Function norm 6.274055290042e+01
+  3 SNES Function norm 7.521124010721e+00
+  4 SNES Function norm 5.255860519196e-01
+  5 SNES Function norm 7.963231613851e-04
+  6 SNES Function norm 3.828454520543e-10
+  7 SNES Function norm 1.328966215696e-10
+Number of interations: 7
+Average Nusselt number on hot boundary: 8.801957625688855
+u_max at x = 0.5: 64.84767212632985
+v_max at y = 0.5: 220.2014583681862
+Heat entering through the hot wall: 0.010689189435811671
+Average Nusselt number through the hot wall: 0.010689189435811748
+Heat exiting through cold wall: 0.010689189435817105
+Average Nusselt number through the cold wall: 0.010689189435817181
+/home/qinying622/FEM-3D-NEPCM-Natural-Convection/cases/step0/step0.py:362: UserWarning: The figure layout has changed to tight
+  fig_Nu.tight_layout()
+Streamfunction min: -16.814419667070837, max: 8.782415180294534e-16
