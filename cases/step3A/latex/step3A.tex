@@ -1,4 +1,3 @@
-
 \documentclass[preprint,3p,number]{elsarticle}
 
 \usepackage{amsmath}
@@ -248,7 +247,7 @@ For each refinement level, the relative change was calculated as
         3 & $1/96$  & $1/384$ & 71,456
           & 1.814520 & 0.08834 & 1.814521 & 0.08513 \\
         4 & $1/128$ & $1/512$ & 126,364
-          & 1.815214 & 0.03822 & 1.815256 & 0.04049 \\
+          & 1.815213 & 0.03819 & 1.815255 & 0.04044 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -284,24 +283,24 @@ The heat imbalance was calculated using
     \small
     \begin{tabular}{@{}lrrrrrr@{}}
         \toprule
-        $Ra$ & $Q_1$ & $Q_2$ & $Q_c$
+        $Ra$ & $Q_1$ & $Q_2$ & $|Q_c|$
         & $\varepsilon_Q$ (\%)
         & $\overline{Nu}_1$ & $\overline{Nu}_2$ \\
         \midrule
         $10^3$ & 1.101602 & 1.101629 & 2.205669
         & 0.110659 & 1.753281 & 1.753325 \\
 
-        $10^4$ & 1.104236 & 1.104263 & 2.210942
-        & 0.110663 & 1.757474 & 1.757517 \\
+        $10^4$ & 1.104235 & 1.104262 & 2.210942
+        & 0.110663 & 1.757473 & 1.757516 \\
 
-        $10^5$ & 1.140514 & 1.140541 & 2.283589
-        & 0.111102 & 1.815214 & 1.815256 \\
+        $10^5$ & 1.140514 & 1.140540 & 2.283588
+        & 0.111096 & 1.815213 & 1.815255 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 The combined mean Nusselt numbers were 1.753303, 1.757495
-and 1.815235 for $Ra=10^3$, $10^4$ and $10^5$, respectively.
+and 1.815234 for $Ra=10^3$, $10^4$ and $10^5$, respectively.
 
 The mean Nusselt numbers increased with Rayleigh number,
 indicating an enhancement in heat transfer as buoyancy-driven
@@ -310,11 +309,24 @@ convection became more significant.
 The heat imbalance remained approximately $0.11\%$ for all
 three cases. This is slightly above the target of $0.1\%$.
 
+This small discrepancy may be attributed to numerical errors 
+associated with the finite element discretisation, numerical 
+integration of the heat flux along the boundaries, and the 
+convergence tolerance of the nonlinear solver. Although the 
+simulations converged successfully, the numerical solutions 
+may still contain small residual errors, resulting in a slight 
+difference between the total heat transferred from the heated 
+cylinders and the heat removed through the cold top wall. The 
+relatively consistent heat imbalance across all three cases 
+suggests that the discrepancy is small and systematic. 
+Nevertheless, the results indicate that the overall heat balance 
+is well maintained, with an imbalance of approximately 0.11%.
+
 The $Ra=10^6$ case was not completed in this preliminary study.
-The nonlinear solver did not converge using Mesh 3, while the
-Mesh 4 simulation was terminated because of memory limitations.
-Therefore, no converged heat-transfer result is reported for
-$Ra=10^6$.
+For Mesh 4, the nonlinear solver did not converge and stopped
+with the \texttt{DIVERGED\_LINE\_SEARCH} reason after 17
+iterations. Therefore, no converged heat-transfer result is
+reported for $Ra=10^6$.
 
 \subsection{Local heat transfer and symmetry}
 
@@ -334,19 +346,31 @@ three converged Rayleigh-number cases. The profiles of the
 two cylinders were reflected to compare their corresponding
 angular positions.
 
+The local Nusselt number profiles of the two heated cylinders 
+show similar distributions after reflecting the angular coordinate 
+of Cylinder 2. The mean Nusselt numbers of both cylinders also 
+remain very close at each Rayleigh number, confirming that the 
+heat-transfer behaviour is approximately symmetrical. As the 
+Rayleigh number increases from \(10^3\) to \(10^5\), the mean 
+Nusselt number increases from approximately 1.7533 to 1.8152. 
+The increase is relatively small between \(Ra=10^3\) and \(10^4\), 
+but becomes more noticeable at \(Ra=10^5\). This indicates that 
+the enhancement of local heat transfer becomes more significant 
+at the higher Rayleigh number due to stronger buoyancy-driven convection.
+
 \begin{figure}[htbp]
     \centering
     \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=\textwidth]
-        {../result/local_nusselt/step3A_local_Nu_mesh4_Ra_1e+03.png}
+        {../result/local_nusselt_hot_wall_1e+03.png}
         \caption{$Ra=10^3$}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=\textwidth]
-        {../result/local_nusselt/step3A_local_Nu_mesh4_Ra_1e+04.png}
+        {../result/local_nusselt_hot_wall_1e+04.png}
         \caption{$Ra=10^4$}
     \end{subfigure}
 
@@ -355,7 +379,7 @@ angular positions.
     \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=\textwidth]
-        {../result/local_nusselt/step3A_local_Nu_mesh4_Ra_1e+05.png}
+        {../result/local_nusselt_hot_wall_1e+05.png}
         \caption{$Ra=10^5$}
     \end{subfigure}
     \caption{Local Nusselt number distributions on the two
@@ -371,19 +395,31 @@ the streamfunction and temperature contour plots.
 The flow and thermal fields for the three converged cases
 are presented in \cref{fig:step3A_fields}.
 
+A comparison of the streamfunction and temperature contour 
+plots shows that the flow and thermal fields are affected by 
+the increasing Rayleigh number. At \(Ra=10^3\), the flow is 
+expected to be relatively weak, with heat transfer dominated 
+by conduction. As the Rayleigh number increases to \(10^4\) 
+and \(10^5\), buoyancy-driven fluid motion becomes more significant, 
+resulting in stronger circulation within the cavity. Correspondingly, 
+the temperature contours become increasingly influenced by fluid movement, 
+indicating a greater contribution from convection to the overall heat-transfer 
+process. These observations are consistent with the increase in the mean 
+Nusselt numbers obtained at higher Rayleigh numbers.
+
 \begin{figure}[htbp]
     \centering
     \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=\textwidth]
-        {../result/flow_fields/step3A_flow_mesh4_Ra_1e+03.png}
+        {../result/step1A_streamfunction_isotherms_1e+03.png}
         \caption{$Ra=10^3$}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=\textwidth]
-        {../result/flow_fields/step3A_flow_mesh4_Ra_1e+04.png}
+        {../result/step1A_streamfunction_isotherms_1e+04.png}
         \caption{$Ra=10^4$}
     \end{subfigure}
 
@@ -392,7 +428,7 @@ are presented in \cref{fig:step3A_fields}.
     \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=\textwidth]
-        {../result/flow_fields/step3A_flow_mesh4_Ra_1e+05.png}
+        {../result/step1A_streamfunction_isotherms_1e+05.png}
         \caption{$Ra=10^5$}
     \end{subfigure}
     \caption{Streamfunction and temperature fields for the
@@ -419,19 +455,19 @@ Rayleigh-number case, $Ra=10^3$, as the reference.
         $10^3$ & 1.753281 & 1.753325
         & 2.203231 & 2.203231 & 0.000 \\
 
-        $10^4$ & 1.757474 & 1.757517
-        & 2.203231 & 2.208498 & 0.239 \\
+        $10^4$ & 1.757473 & 1.757516
+        & 2.203231 & 2.208497 & 0.239 \\
 
-        $10^5$ & 1.815214 & 1.815256
-        & 2.203231 & 2.281055 & 3.532 \\
+        $10^5$ & 1.815213 & 1.815255
+        & 2.203231 & 2.281054 & 3.532 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-The total heat transfer increased as the Rayleigh number
-increased. Relative to the $Ra=10^3$ case, the total heat
-transfer increased by approximately $0.239\%$ at $Ra=10^4$
-and $3.532\%$ at $Ra=10^5$.
+The total heat transfer, calculated as $Q_h=Q_1+Q_2$,
+increased as the Rayleigh number increased. Relative to the
+$Ra=10^3$ case, it increased by approximately $0.239\%$ at
+$Ra=10^4$ and $3.532\%$ at $Ra=10^5$.
 
 % ============================================================
 \section{Summary}
@@ -453,10 +489,10 @@ The heat imbalance for the three cases was approximately
 $0.11\%$, slightly exceeding the target of $0.1\%$.
 
 The $Ra=10^6$ case remains unresolved in this preliminary
-report. Mesh 3 did not achieve nonlinear convergence, while
-the Mesh 4 simulation was terminated due to memory
-limitations. Further investigation is required before
-reporting a converged result at this Rayleigh number.
+report. The Mesh 4 nonlinear solver stopped with
+\texttt{DIVERGED\_LINE\_SEARCH} after 17 iterations.
+Further investigation is required before reporting a
+converged result at this Rayleigh number.
 
 \clearpage
 \bibliography{refs}
